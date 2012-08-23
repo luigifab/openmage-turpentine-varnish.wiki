@@ -74,11 +74,9 @@ VCL has been applied.
   a ``/`` (slash). For example, to cache the home page for 20 seconds, the
   "About Us" page for 30 seconds, and all product pages for 40 seconds, you
   would do something like this:
-<pre>
-        $,20
-        about-us,30
-        products/.*,40
-</pre>
+<pre>$,20
+about-us,30
+products/.*,40</pre>
   * **Static File TTL**: This is the TTL for static files (things like CSS,
   Javascript, and images). See the **Static Asset Extensions** setting.
 
