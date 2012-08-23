@@ -1,13 +1,22 @@
 1) Install [Varnish](https://www.varnish-cache.org/)
 
-You can use any version of Varnish >= 2.1, though 3.0+ is recommended. The Varnish website provides binary packages for most common distros or you can compile it from source. After installing, go ahead and start Varnish with the default VCL (configuration file) and make sure the management interface is on (port 6082 by default).
+You can use any version of Varnish >= 2.1, though 3.0+ is recommended. The
+Varnish website provides binary packages for most common distros or you can
+compile it from source. After installing, go ahead and start Varnish with the
+default VCL (configuration file) and make sure the management interface is on
+(port 6082 by default).
 
 2) Install this plugin
 
 There are a couple of options for this:
-  * Download and install the tarball package from the Downloads page on GitHub (note that this is not the "Download as tar.gz" button) and install through Magento Connect or Magento's *mage* command.
-  * Install with [modman](https://github.com/colinmollenhour/modman). You would just need to use:
-    ``modman clone https://github.com/nexcess/magento-turpentine.git``
-  * Install via Magento Connect, once this extension is available on there (should be within a month or two).
+  * Download and install the tarball package from the Downloads page on GitHub
+  (note that this is not the "Download as tar.gz" button) and install through
+  Magento Connect or Magento's *mage* command.
+  * Install with [modman](tps://github.com/colinmollenhour/modman). You would
+  just need to use:
+  ``modman clone https://github.com/nexcess/magento-turpentine.git``
+  * Install via Magento Connect, once this extension is available on there
+  (should be within a month or two).
 
-3) Installation done! Head over to the Configuration page.
+3) Installation done! Head over to the
+[Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.
