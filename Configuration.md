@@ -39,9 +39,9 @@ Once you're done configuring, head over to the
   headers that will help hide the presence of Varnish.
 
 ##  Caching Options
-Note that many of these options only affect the generated VCL rather than
-making a change to Magento's behaviour and so will only take effect once the new
-VCL has been applied.
+Except for the **Cache Cookie Control** and **Automatic Purging** settings, these
+options only affect the generated VCL rather than making a change to Magento's
+behaviour and so will only take effect once the new VCL has been applied.
 
 ### General Options
   * **Caching Status**: Enable or disable Varnish caching. This is a VCL setting
