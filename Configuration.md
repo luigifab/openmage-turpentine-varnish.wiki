@@ -110,4 +110,6 @@ products/.*,40</pre>
   * **Cache Disabling Events**: This is a list of Magento events that will
   cause the Varnish cache disabling cookie to be set. As with the **Automatic
   Purge Events** setting, if you aren't sure what these are you should talk to
-  your developer.
+  your developer. The default events should cover most Magento setups, new
+  events would only be needed if another extension adds something to the frontend
+  that shouldn't be cached.
