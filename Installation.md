@@ -13,10 +13,10 @@ There are a couple of options for this:
   (note that this is not the "Download as tar.gz" button) and install through
   Magento Connect or Magento's *mage* command.
   * Install with [modman](tps://github.com/colinmollenhour/modman). You would
-  just need to use:
-  ``modman clone https://github.com/nexcess/magento-turpentine.git``
-    * **Note** If you install with modman you should also set ``System > Configuration
-    > Developer > Template Settings > Allow Symlinks`` to "Yes".
+  just need to use: ``modman clone https://github.com/nexcess/magento-turpentine.git``
+  
+  **Note** If you install with modman you should also set `System > 
+Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
   * Install via Magento Connect, once this extension is available on there
   (should be within a month or two).
 
