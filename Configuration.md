@@ -113,3 +113,10 @@ products/.*,40</pre>
   your developer. The default events should cover most Magento setups, new
   events would only be needed if another extension adds something to the frontend
   that shouldn't be cached.
+  * **Set Initial Cookie**: Pass the first request for a visitor through to the
+  backend so the frontend cookie is set. If this is disabled, the
+  ``Web > Browser Capabilities Detection > Redirect to CMS-page if Cookies are Disabled``
+  option must also be disabled or visitors will not be able to do session-based
+  actions (like adding products to the cart). Disabling this option will slightly
+  improve site performance as the first page a visitor sees can be served from
+  cache.
