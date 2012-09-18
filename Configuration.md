@@ -119,4 +119,5 @@ products/.*,40</pre>
   option must also be disabled or visitors will not be able to do session-based
   actions (like adding products to the cart). Disabling this option will slightly
   improve site performance as the first page a visitor sees can be served from
-  cache.
+  cache. Additionally, do **NOT** disable this on PHP 5.2 or session-based actions
+  will not work correctly (read: at all).
