@@ -11,11 +11,14 @@ default VCL (configuration file) and make sure the management interface is on
 There are a couple of options for this:
   * Download and install the tarball package from the Downloads page on GitHub
   (note that this is not the "Download as tar.gz" button) and install through
-  Magento Connect or Magento's *mage* command.
+  Magento Connect Downloader or Magento's *mage* command.
+  * Install through [Magento Connect](http://www.magentocommerce.com/magento-connect/turpentine-6332.html)
+  with the extension key:
+  ``http://connect20.magentocommerce.com/community/Nexcessnet_Turpentine``
   * Install with [modman](tps://github.com/colinmollenhour/modman). You would
   just need to use: ``modman clone https://github.com/nexcess/magento-turpentine.git``
-  
-  **Note** If you install with modman you should also set `System > 
+
+  **Note** If you install with modman you should also set `System >
 Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
   * Install via Magento Connect, once this extension is available on there
   (should be within a month or two).
