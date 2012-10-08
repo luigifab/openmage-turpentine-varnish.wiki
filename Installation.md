@@ -20,8 +20,6 @@ There are a couple of options for this:
 
   **Note** If you install with modman you should also set `System >
 Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
-  * Install via Magento Connect, once this extension is available on there
-  (should be within a month or two).
 
 3) Installation done! Head over to the
 [Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.
