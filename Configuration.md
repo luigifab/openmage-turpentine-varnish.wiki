@@ -7,6 +7,51 @@ Once you're done configuring, head over to the
 [Usage](/nexcess/magento-turpentine/wiki/Usage) page.
 
 ## Varnish Options
+Options noted as *VCL Change* require changes to the Varnish running configuration
+and you should hit the ``Apply Varnish Configuration`` button on the *Varnish Management*
+page to apply the new changes.
+
+### General Options
+  * **Enable Varnish Caching**: Enable or disable Varnish caching. Disabling this
+  will cause all requests to be passed through to the backend (Magento) *VCL Change*
+  * **Enable Varnish ESI**: Enable or disable the hole-punching functionality.
+  This option is only for debugging purposes and should not be disabled on a
+  live site.
+  * **Enable Varnish Debug Info**: Enable or disable Varnish specific debug
+  information, including extra response headers. **It is a major security risk
+  to leave this option enabled on a live site.** *VCL Change*
+  * **Enable ESI Debug Info**: Enable or disable ESI specific debug information,
+  including extra ESI specific response headers.
+  * **Enable Block Logging**: Enable or disable logging of block names that are
+  potentially eligible for ESI injection. This is really only useful for debugging
+  and for discovering the names of blocks when you want to add a new ESI cache
+  policy and should be disabled otherwise as it has a performance penalty.
+
+### Servers
+  * **Varnish Version**: You can explicitly choose which version of Varnish VCL
+  should be used (2.1 or 3.0) or let the plugin figure it out automatically.
+  Note that mixed major-version environments are not currently supported (i.e.
+  one v2.1 server and one v3.0 server) but probably will be in the future (some
+  of the code is there for this but not all of it). **Varnish 2.1 is not currently
+  supported and __WILL NOT__ work**.
+  * **Server List**: Specify the management interfaces of each Varnish server
+  you're using as HOST:PORT pairs, one per line. Note that this is different
+  from the Varnish backend and main Varnish listening interface.
+  * **Varnish Authentication Key**: Set the Varnish management interface auth
+  key. This must match what Varnish uses byte for byte. Newlines can be encoded
+  as ``\n``.
+  * **Config File Location**: Set the location for the plugin to save generated
+  VCLs to. ``{{root_dir}}`` is automatically replaced with Magento's base
+  directory. It is **not** recommended that you set this to
+  ``/etc/varnish/default.vcl`` as Magento will not likely have write access to
+  that location (and probably shouldn't either). You should instead symlink
+  ``/etc/varnish/default.vcl`` to the whatever you choose for this (or the default).
+
+##  Caching Options
+All of these options are VCL changes, and so require the ``Apply Varnish
+Configuration`` button to be hit on the ``System > Varnish Management`` page
+for the changes to go into effect.
+
 ### Backend
   * **Backend Host**: This should be the IP address your backend (web server)
   listens on for your site. The default of "127.0.0.1" may need to be changed
@@ -14,38 +59,15 @@ Once you're done configuring, head over to the
   * **Backend Port**: This is the port for the backend, where Varnish will
   connect when it needs to get something from your site. While testing
   Varnish/this plugin you will usually want to leave this as port 80 (the
-  standard HTTP port) so your site remains available even if something goes
+  standard HTTP port) so your site remains accessible even if something goes
   wrong with Varnish or the plugin.
-
-### Servers
-  * **Varnish Version**: You can explicitly choose which version of Varnish VCL
-  should be used (2.1 or 3.0) or let the plugin figure it out automatically.
-  Note that mixed major-version environments are not currently supported (i.e.
-  one v2.1 server and one v3.0 server) but probably will be in the future (some
-  of the code is there for this but not all of it).
-  * **Server List**: Specify the management interfaces of each Varnish server
-  you're using as HOST:PORT pairs, one per line. Note that this is different
-  from the Varnish backend and main Varnish listening interface.
-  * **Config File Location**: Set the location for the plugin to save generated
-  VCLs to. ``{{root_dir}}`` is automatically replaced with Magento's base
-  directory. It is *not* recommended that you set this to
-  ``/etc/varnish/default.vcl`` as Magento will not likely have write access to
-  that location (and probably shouldn't either).
-
-### Debugging
-  * **Debug Headers**: Enable or Disable Varnish debug headers. The debug
-  headers will allow you to see whether a request was a cache hit or miss. Note
-  that disabling the debug headers will also remove some other fingerprint-type
-  headers that will help hide the presence of Varnish.
-
-##  Caching Options
-Except for the **Cache Cookie Control** and **Automatic Purging** settings, these
-options only affect the generated VCL rather than making a change to Magento's
-behaviour and so will only take effect once the new VCL has been applied.
-
-### General Options
-  * **Caching Status**: Enable or disable Varnish caching. This is a VCL setting
-  so it won't take effect until the new VCL is applied.
+  * **Frontend Timeout**: This is how long Varnish will wait for Magento frontend
+  requests to start responding before erroring out.
+  * **Admin Timeout**: This is how long Varnish will wait for Magento backend
+  (admin) requests to start responding before erroring out.
+  * **Crawler IP Addresses**: A comma-separated list of IP addresses that should
+  bypass Turpentine's ``frontend`` cookie requirement. Also useful for performance
+  testing tools as they also typically don't support cookies.
 
 ### Normalization Options
   * **Normalize Encoding**: Enable/disable request Accept-Encoding header
@@ -64,9 +86,16 @@ behaviour and so will only take effect once the new VCL has been applied.
   http://www.example.com/somepage for example) by making the backend see all
   requests as coming to a specific domain. Note that this setting is likely to
   break many/most multi-store setups so it's use should be carefully considered.
+  * **Normalize Host Target**: If **Normalize Host** is enabled, this is the host
+  to normalize requests to.
 
 ### TTLs
-  * **Default TTL**: This is the default TTL (Time To Live) for cached objects
+All TTLs should be specified in seconds.
+
+  * **Grace Period**: Varnish will serve *expired* entries from the cache for
+  this many seconds while it fetches a new object from the backend. This is also
+  the ``hit_for_pass`` period for pages that Turpentine signals to not cache.
+  * **Default TTL**: This is the default TTL (Time To Live) for cached pages
   in seconds.
   * **URL-based TTLs**: This setting lets you specify specific URL paths. It
   should be a list of PATTERN,TTL comma-separated pairs, one per line. Note that
@@ -79,6 +108,11 @@ about-us,30
 products/.*,40</pre>
   * **Static File TTL**: This is the TTL for static files (things like CSS,
   Javascript, and images). See the **Static Asset Extensions** setting.
+  * **ESI Global TTL**: The TTL for globally cached ESI blocks.
+  * **ESI Per-page TTL**: The TTL for per-page cached ESI blocks.
+  * **ESI Per-client TTL**: The TTL for per-client cached ESI blocks. Note that
+  this should be set relatively low to keep from using large amounts of cache
+  storage.
 
 ### URL-based Caching
   * **URL Blacklist**: This is a list of URL patterns (relative to the Magento
@@ -97,27 +131,3 @@ products/.*,40</pre>
   * **Static Asset Extensions**: A comma-separated list of file extensions
   (without the ``.`` (dot)) of files that should be considered static assets.
   Note that you can use regular expressions here.
-
-### Automatic Purging
-  * **Automatic Purge Events**: This is a list of Magento events (one per line)
-  that should trigger automatic cache purges. These events must include a
-  *data_object* that has a ``getUrlPath`` method. Unfortunately there is
-  currently no easy way to easy way to discover these events so if you aren't
-  sure what this means or how to do it, you should have your developer or
-  development team help.
-
-### Cache Cookie Control
-  * **Cache Disabling Events**: This is a list of Magento events that will
-  cause the Varnish cache disabling cookie to be set. As with the **Automatic
-  Purge Events** setting, if you aren't sure what these are you should talk to
-  your developer. The default events should cover most Magento setups, new
-  events would only be needed if another extension adds something to the frontend
-  that shouldn't be cached.
-  * **Set Initial Cookie**: Pass the first request for a visitor through to the
-  backend so the frontend cookie is set. If this is disabled, the
-  ``Web > Browser Capabilities Detection > Redirect to CMS-page if Cookies are Disabled``
-  option must also be disabled or visitors will not be able to do session-based
-  actions (like adding products to the cart). Disabling this option will slightly
-  improve site performance as the first page a visitor sees can be served from
-  cache. Additionally, do **NOT** disable this on PHP 5.2 or session-based actions
-  will not work correctly (read: at all).

@@ -1,0 +1,136 @@
+Note that this is largely copy+pasted from https://raw.github.com/huguesalary/Magento-Varnish/master/README.md
+since that is where most of the ESI code came from.
+
+### What is an ESI Cache Policy?
+
+A caching policy defines whether a block should be stored in the cache, how it
+is cached, and for how long. You can define a cache policy on a *block* (``<block></block>``)
+or a *reference* (``<reference></reference>``). Only blocks that inherit from
+the *Mage_Core_Block_Template* class may have caching policies. You can create
+cache policies for different blocks on the same page, and for the same block
+on different pages (via handles).
+
+A cache policy will generally look something like this:
+
+~~~~
+<reference name="header">
+    <action method="setEsiOptions">
+        <params>
+            <cacheType>per-client</cacheType>
+        </params>
+    </action>
+</reference>
+~~~~
+
+Out of the box, the extension includes cache polices for the most common per-client
+blocks in a default Magento installation.
+
+### Where do I define caching policies?
+
+You can define a cache policy in any layout file, but I would recommend putting
+any that are specific to your site/store in
+``app/design/frontend/base/default/layout/turpentine_esi_custom.xml`` so that
+your changes are not overwritten on an extension upgrade.
+
+### How do I definea caching policy?
+
+It's easy!
+
+If you had some session based information showing on the page (the number of
+items in your cart for example), this information is cached and every other
+client accessing the same URL will see the exact page you saw, telling them
+they have x items in their cart, even if they don't have any!
+You will notice however, that the cart information is not cached! How is that
+possible? Well, that's because the extension **by default** defines a specific
+caching policy for the cart block stating that the "cart information" should be
+cached, but, on a *per-client* basis.
+You can find this policy in the *frontend* ``turpentine_esi.xml`` layout file.
+
+Ok, so how do you define a caching policy?
+
+Let's use this predefined policy as an example.
+
+Open the frontend ``turpentine_esi.xml`` layout file. Near the top you can read:
+
+~~~~
+<reference name="cart_sidebar">
+    <action method="setEsiOptions">
+        <params>
+            <cacheType>per-client</cacheType>
+        </params>
+    </action>
+</reference>
+~~~~
+
+The ``<action method="setEsiOptions">`` instructs Magento that we want a
+specific caching policy on the ``cart_sidebar`` *block*. The ``cart_sidebar``
+*block* is defined in the base layout file `checkout.xml`.
+The caching policy for this block is defined in the `<params></params>` node.
+The `<params></params>` node contains all the parameters defining our caching
+policy.
+
+In this case, we only have one parameter called `<cacheType></cacheType>`. This
+parameters indicates to Magento which type of caching we want on the block. In
+this case, the type of caching is `per-client`. `per-client` means that we want
+Varnish to cache a **different** version of the `<block></block>` for **each**
+client.
+
+### What are the parameters for defining a cache policy?
+
+Given the example above:
+
+~~~~
+<block name="my_block" type="mycompany/myblock">
+    <action method="setEsiOptions">
+        <params>
+            <cacheType>per-client | per-page | global</cacheType>
+            <ttl>12345</ttl>
+            <registry_keys>current_product, current_category, my_custom_registry_key1, my_custom_registry_keyN</registry_keys>
+        </params>
+    </action>
+</block>
+~~~~
+
+***
+
+`<cacheType />`: Can take **one** and **only one** of the following values
+
+        per-client  : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
+        per-page    : one version of a block is stored per URL of a page (the url of the page determines which cached version of the block is served to the client)
+        global      : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
+
+***
+
+`<ttl />`: Is a time in seconds for the block to be cached
+
+        3600 (1 hour)
+        259200 (3 days)
+        604800 (1 week)
+
+If no ttl is set, by default it will be set to the configured default TTL for
+the given cacheType.
+
+***
+
+`<registry_keys />`: Registry keys is a very special parameter, that I consider
+more like a Hack than a feature. It allows you to specify a set (1 or more) of
+registry keys (you know, `Mage::registry()` and `Mage::register()`) that your
+`<block></block>` is using. You can set 1 or multiple values. In case of
+multiple values, just separate them with a comma.
+
+        current_product
+        current_product, current_category
+
+***
+
+`<dummy_blocks />`: Dummy blocks is similar to `registry_keys` in that it lets
+you specify blocks that this block depends on to render. For example, in the
+*customer_account_index* handle the *customer_account_dashboard* block tries to
+set the page title by changing the *head* block. Since by default the *head* block
+wouldn't exist during the ESI block rendering, you would get a Magento exception.
+By using the `dummy_blocks` setting a basic *Mage_Core_Block_Template* block will
+be created for the *head* block which lets the *customer_account_dashboard*
+block render without errors.
+
+        head
+        head, root
