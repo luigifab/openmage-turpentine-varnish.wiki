@@ -108,9 +108,9 @@ about-us,30
 products/.*,40</pre>
   * **Static File TTL**: This is the TTL for static files (things like CSS,
   Javascript, and images). See the **Static Asset Extensions** setting.
-  * **ESI Global TTL**: The TTL for globally cached ESI blocks.
-  * **ESI Per-page TTL**: The TTL for per-page cached ESI blocks.
-  * **ESI Per-client TTL**: The TTL for per-client cached ESI blocks. Note that
+  * **ESI Global TTL**: The default TTL for globally cached ESI blocks.
+  * **ESI Per-page TTL**: The default TTL for per-page cached ESI blocks.
+  * **ESI Per-client TTL**: The default TTL for per-client cached ESI blocks. Note that
   this should be set relatively low to keep from using large amounts of cache
   storage.
 
