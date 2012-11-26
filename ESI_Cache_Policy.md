@@ -32,7 +32,7 @@ any that are specific to your site/store in
 ``app/design/frontend/base/default/layout/turpentine_esi_custom.xml`` so that
 your changes are not overwritten on an extension upgrade.
 
-### How do I definea caching policy?
+### How do I define a caching policy?
 
 It's easy!
 
@@ -77,7 +77,7 @@ client.
 
 ### What are the parameters for defining a cache policy?
 
-Given the example above:
+Given the example below:
 
 ~~~~
 <block name="my_block" type="mycompany/myblock">
