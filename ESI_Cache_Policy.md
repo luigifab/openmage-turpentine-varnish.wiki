@@ -1,5 +1,4 @@
-Note that this is largely copy+pasted from https://raw.github.com/huguesalary/Magento-Varnish/master/README.md
-since that is where most of the ESI code came from.
+Note that this is largely copy+pasted from the [Magento-Varnish](https://github.com/huguesalary/Magento-Varnish#caching-policies---how-to-define-whats-cached-and-whats-not) extension since that is where most of the ESI code came from.
 
 ### What is an ESI Cache Policy?
 
