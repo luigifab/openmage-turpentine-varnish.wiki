@@ -35,3 +35,7 @@ be added in the config option by using ``\n`` in it's place. For example:
 Note that the prompt is on the next line, that means there is a newline at the
 end of the file, so the contents of the ``Varnish Authentication Key`` setting
 should look like ``754bca59-a8ed-4057-95fa-6d4c73d09e62\n``.
+
+### I'm getting a timeout error when trying to apply the VCL or flush the cache!
+
+You probably added Varnish's *listening* port to the ``Server List`` option instead of the *management* port. The listening port is where Varnish listens for external requests (usually on port 80 or 8080), the management port is where Varnish listens for admin commands (usually on port 6082).
