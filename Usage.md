@@ -1,24 +1,26 @@
-Once the plugin has been configured, it is time to apply that configuration to
-Varnish! Varnish is controlled from Magento via the ``Admin > System > Varnish
-Management`` page.
+Turpentine is fairly well integrated into Magento's default UI now. Saving
+changes to products, categories or CMS pages will automatically flush the
+corresponding pages in Varnish. The cache can manually be flushed by going to
+the ``System > Cache Management`` page in the Magento admin and flushing the
+*Varnish Pages* cache (or the *Varnish ESI Blocks* cache for just the ESI blocks).
 
-### Cache Management
-  * **Flush Varnish Cache**: This flushes all URLs in the Varnish cache.
-  * **Flush URL Pattern**: You can use this to flush specific URLs by specifying
-  a regular expression relative to the Magento root path (which is automatically
-  prefixed to the pattern).
-  * **Flush Content Type**: Flush cached objects by their content type. For
-  example, you can flush all CSS files by specifying ``text/css``.
+The *Flush Magento Cache* and *Flush Cache Storage* buttons will also do full
+Varnish cache flushes, and the *Flush Catalog Images Cache* and *Flush
+JavaScript/CSS Cache* buttons will do corresponding flushes for Varnish.
 
-### Config Management
-Note that all of these actions are independent of each other, you do not need to
-do *Save Varnish Config* before *Apply Varnish Config* or anything like that.
+Saving changes to the *Varnish Options* or *Caching Options* will immediately
+apply the new Varnish configuration and save the new VCL so manually doing this
+should no longer be necessary (but the buttons are still available if needed).
+The Varnish configuration (VCL) can still be downloaded for inspection by using
+the *Download Varnish Config* button on the *Cache Management* page.
 
-  * **Apply Varnish Config**: Generate and apply the Varnish VCL on the fly.
-  No restart of Varnish or changing of Varnish's default VCL is required.
-  * **Save Varnish Config**: Generate and save the Varnish VCL to the path set
-  in the **Config File Location** option. This could be used to start the Varnish
-  server(s) pre-configured so that you don't have to apply the VCL after a server
-  reboot.
-  * **Download Varnish Config**: Download the generated VCL. Useful if you want
-  to take a look at the VCL before applying it.
+Varnish caching for Magento can be disabled by disabling the *Varnish Pages*
+cache type on the *Cache Management* page. ESI blocks can also be disabled this
+way but doing so is only recommended for debug/development purposes and will
+otherwise break the site (as ESI processing will be disabled in Varnish).
+
+Blocks can be specified to be ESI included using an
+[ESI cache policy](/nexcess/magento-turpentine/wiki/ESI_Cache_Policy). Turpentine
+comes with ESI cache policies that should cover a basic Magento install. Please
+see the ESI cache policy wiki page (linked above) to define additional blocks to
+ESI include.

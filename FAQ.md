@@ -39,3 +39,20 @@ should look like ``754bca59-a8ed-4057-95fa-6d4c73d09e62\n``.
 ### I'm getting a timeout error when trying to apply the VCL or flush the cache!
 
 You probably added Varnish's *listening* port to the ``Server List`` option instead of the *management* port. The listening port is where Varnish listens for external requests (usually on port 80 or 8080), the management port is where Varnish listens for admin commands (usually on port 6082).
+
+### I upgraded the extension and all my settings got reset!
+
+In the course of adding the ESI support Turpentine's settings were renamed (v0.1.0),
+which causes them to be reset to their default value. As the extension is still
+in beta I didn't feel it was worthwhile to try and preserve the old settings.
+This will hopefully be the only time this happens but no promises!
+
+### I upgraded and now I can't find the Varnish Management page in the admin!
+
+This page was removed in version 0.1.4 in favor of more tightly integrating with
+Magento's built-in UI. Varnish page and ESI blocks cache can now be cleared in
+the same way as Magento's other cache types (via the Cache Management page), and
+saving settings after making changes to the Varnish Options or Caching Options
+will apply and save the Varnish configuration. The Varnish configuration can
+still be downloaded, see the "Download Varnish Config" button on the Cache
+Management page.

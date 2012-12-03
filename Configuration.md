@@ -3,20 +3,17 @@ the sake of complete-ness. All of the configuration is done through Magento's
 standard ``Admin > System > Configuration`` menu, in the *Varnish Options* and
 *Caching Options* pages of the **Turpentine** section.
 
+Note that saving changes to either of these sections will immediately apply the
+changes to the running Varnish config and save the VCL so manually hitting the
+``Apply Varnish Configuration`` button on the Cache Management page should no
+longer be necessary.
+
 Once you're done configuring, head over to the
 [Usage](/nexcess/magento-turpentine/wiki/Usage) page.
 
 ## Varnish Options
-Options noted as *VCL Change* require changes to the Varnish running configuration
-and you should hit the ``Apply Varnish Configuration`` button on the *Varnish Management*
-page to apply the new changes.
 
 ### General Options
-  * **Enable Varnish Caching**: Enable or disable Varnish caching. Disabling this
-  will cause all requests to be passed through to the backend (Magento) *VCL Change*
-  * **Enable Varnish ESI**: Enable or disable the hole-punching functionality.
-  This option is only for debugging purposes and should not be disabled on a
-  live site.
   * **Enable Varnish Debug Info**: Enable or disable Varnish specific debug
   information, including extra response headers. **It is a major security risk
   to leave this option enabled on a live site.** *VCL Change*
@@ -48,9 +45,6 @@ page to apply the new changes.
   ``/etc/varnish/default.vcl`` to the whatever you choose for this (or the default).
 
 ##  Caching Options
-All of these options are VCL changes, and so require the ``Apply Varnish
-Configuration`` button to be hit on the ``System > Varnish Management`` page
-for the changes to go into effect.
 
 ### Backend
   * **Backend Host**: This should be the IP address your backend (web server)
