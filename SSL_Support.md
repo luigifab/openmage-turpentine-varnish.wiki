@@ -47,8 +47,5 @@ Under ``System > Configuration > Web > Secure`` change the *Offloader header*
 value to ``HTTP_SSL_OFFLOADED`` (from the default ``SSL_OFFLOADED``) and make
 sure the *Base URL* has ``https`` for the protocol, then save.
 
-
-~~~~~
-
 And you're done! It should just work. Note that Varnish will cache the HTTP and
 HTTPS pages separately. This could be changed but I'm not sure it's a good idea.
