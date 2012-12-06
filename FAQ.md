@@ -1,3 +1,47 @@
+Table of Contents
+-----------------
+
+  - [General Questions](#general-questions)
+  - [Usage](#usage)
+  - [Troubleshooting](#troubleshooting)
+  - [Upgrades](#upgrades)
+
+General Questions
+-----------------
+
+### Will Turpentine work in a shared hosting environment?
+
+This depends on the specific environment but probably not. Turpentine requires
+management access to the Varnish daemon to apply it's generated configuration
+and most shared hosts are not going to allow this.
+
+### What's with the name?
+
+I like puns.
+
+### Is there a list of the changes in each release somewhere?
+
+Yep, see the [CHANGELOG](https://github.com/nexcess/magento-turpentine/blob/master/CHANGELOG.md).
+
+Usage
+-----
+
+### How do I "warm" the cache?
+
+You can use a crawler (I believe there are Magento extensions that will do this)
+on the site after adding the crawler's IP address to the ``Crawler IP Addresses`` or
+user agent to the ``Crawler User Agents`` setting.
+
+**UPDATE:** There is now also a bash script in the repo under the ``util/``
+directory that will read URLs from your site's sitemap and use siege to hit
+each one (once). Run like so:
+~~~~
+$ ./util/warm-cache.sh http://example.com/sitemap.xml
+~~~~
+
+Troubleshooting
+---------------
+
 ### I installed Turpentine but siege/ab/etc aren't showing a speed increase!
 
 By default, Turpentine passes requests without *frontend* cookies through to
@@ -8,21 +52,20 @@ be using the testing tools from to the ``Crawler IPs``, then re-apply the Varnis
 Configuration to let requests from those IP addresses bypass the *frontend*
 cookie requirement.
 
-### How do I "warm" the cache?
-
-You can use a crawler (I believe there are Magento extensions that will do this)
-on the site after adding the crawler's IP address to the ``Crawler IPs`` setting.
-
-### Will Turpentine work in a shared hosting environment?
-
-This depends on the specific environment but probably not. Turpentine requires
-management access to the Varnish daemon to apply it's generated configuration
-and most shared hosts are not going to allow this.
+**UPDATE:** As of version 0.1.6 Turpentine will (by default) detect some
+performance testing tools (siege, ab, and MageSpeedTest.com) by their User-Agent
+so this is not necessarily applicable anymore. If you are using a tool that is
+not in the default list of ``Crawler User Agents`` then you can add it to have
+it detected. Note that the regex you add to the ``Crawler User Agents`` setting
+is matched against the entire User-Agent header, so to match *curl* with it's
+default user agent of
+``curl/7.24.0 (x86_64-redhat-linux-gnu) libcurl/7.24.0 NSS/3.13.5.0 zlib/1.2.5 libidn/1.24 libssh2/1.4.1``
+you can add something like ``curl/.*libcurl/.*``.
 
 ### I added the Varnish secret key but Turpentine still can't talk to Varnish!
 
 The ``Varnish Authentication Key`` has to match what Varnish uses byte for byte. On some
-distro packages Varnish will use the contents of ``/etc/varnish/secret`` by,
+distro packages Varnish will use the contents of ``/etc/varnish/secret``,
 which by default contains a UUID **with a newline at the end**. The newline must
 be added in the config option by using ``\n`` in it's place. For example:
 
@@ -38,7 +81,25 @@ should look like ``754bca59-a8ed-4057-95fa-6d4c73d09e62\n``.
 
 ### I'm getting a timeout error when trying to apply the VCL or flush the cache!
 
-You probably added Varnish's *listening* port to the ``Server List`` option instead of the *management* port. The listening port is where Varnish listens for external requests (usually on port 80 or 8080), the management port is where Varnish listens for admin commands (usually on port 6082).
+You probably added Varnish's *listening* port to the ``Server List`` option
+instead of the *management* port. The listening port is where Varnish listens
+for external requests (usually on port 80 or 8080), the management port is where
+Varnish listens for admin commands (usually on port 6082).
+
+### I'm getting a "ESI processing not enabled" error on some or all pages!
+
+If you're using a version < 0.1.5 then you're probably running into the bug
+where Magento's block html cache caches the ESI template so that gets output
+instead of the block's actual content. You can either upgrade (recommended), or
+disable the Block HTML cache type on the *Cache Management* page.
+
+Otherwise, make sure the *Varnish Pages* and *Varnish ESI Blocks* cache types are enabled,
+then hit the *Apply Varnish Config* and *Flush Cache Storage* buttons on the
+*Cache Management* page. If you still see it happening then it's probably a new
+bug, feel free to [open a bug report](https://github.com/nexcess/magento-turpentine/issues/new).
+
+Upgrades
+--------
 
 ### I upgraded the extension and all my settings got reset!
 
@@ -56,3 +117,4 @@ saving settings after making changes to the Varnish Options or Caching Options
 will apply and save the Varnish configuration. The Varnish configuration can
 still be downloaded, see the "Download Varnish Config" button on the Cache
 Management page.
+
