@@ -19,9 +19,16 @@ and most shared hosts are not going to allow this.
 
 I like puns.
 
+### The Table of Contents links are broken on this page!
+
+Yes they are, see this [issue](https://github.com/github/gollum/issues/380).
+
 ### Is there a list of the changes in each release somewhere?
 
 Yep, see the [CHANGELOG](https://github.com/nexcess/magento-turpentine/blob/master/CHANGELOG.md).
+Note that changes for the next release are often added to the changelog before
+that release is ready to go out, so make sure you know what the latest actual
+release is (see the [downloads page](https://github.com/nexcess/magento-turpentine/downloads)).
 
 Usage
 -----
