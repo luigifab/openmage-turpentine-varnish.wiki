@@ -62,6 +62,11 @@ Once you're done configuring, head over to the
   * **Crawler IP Addresses**: A comma-separated list of IP addresses that should
   bypass Turpentine's ``frontend`` cookie requirement. Also useful for performance
   testing tools as they also typically don't support cookies.
+  * **Crawler User Agents**: A comma-separated list of User-Agent regexs that
+  should bypass Turpentine's ``frontend`` cookie requirement. Also useful for
+  performance testing tools as they also typically don't support cookies.
+  Includes Googlebot, ab (Apache Bench), siege, and [MageSpeedTest.com](http://magespeedtest.com/)
+  by default.
 
 ### Normalization Options
   * **Normalize Encoding**: Enable/disable request Accept-Encoding header
@@ -107,6 +112,10 @@ products/.*,40</pre>
   * **ESI Per-client TTL**: The default TTL for per-client cached ESI blocks. Note that
   this should be set relatively low to keep from using large amounts of cache
   storage.
+  * **Cache Hit Extension Time**: The amount of time (in seconds) to add to an
+  object's TTL on a cache hit. This lets you set the default TTLs lower while
+  still keeping frequently used objects in the cache. This number should be kept
+  very low since the time is added on each cache hit.
 
 ### URL-based Caching
   * **URL Blacklist**: This is a list of URL patterns (relative to the Magento
