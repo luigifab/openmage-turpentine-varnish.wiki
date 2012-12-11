@@ -3,6 +3,9 @@ I haven't thoroughly tested this, just got it working on a dev site (with
 Pound 2.4 and Magento 1.7.0.2). This almost certainly won't work for versions of
 Magento < 1.6.2.0 .
 
+Note that using https in the *unsecure* base URL will not work, Magento will
+get stuck in a redirect loop.
+
 ### Setup Pound
 
 Example config:
