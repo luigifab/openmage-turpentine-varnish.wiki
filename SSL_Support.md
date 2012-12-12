@@ -17,7 +17,7 @@ ListenHTTPS
     Address <Varnish listener IP>
     Port    443
     Cert    "<path to your SSL cert .pem>"
-    xHTTP   1
+    xHTTP   2
     RewriteLocation 1
     Ciphers "RC4:!SSLv2:!ADH:!aNULL:!eNULL:!NULL:!LOW:!EXP"
     AddHeader "Ssl-Offloaded: 1"
