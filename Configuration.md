@@ -29,8 +29,7 @@ Once you're done configuring, head over to the
   should be used (2.1 or 3.0) or let the plugin figure it out automatically.
   Note that mixed major-version environments are not currently supported (i.e.
   one v2.1 server and one v3.0 server) but probably will be in the future (some
-  of the code is there for this but not all of it). **Varnish 2.1 is not currently
-  supported and __WILL NOT__ work**.
+  of the code is there for this but not all of it).
   * **Server List**: Specify the management interfaces of each Varnish server
   you're using as HOST:PORT pairs, one per line. Note that this is different
   from the Varnish backend and main Varnish listening interface.
