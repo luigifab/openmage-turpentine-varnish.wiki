@@ -105,6 +105,15 @@ then hit the *Apply Varnish Config* and *Flush Cache Storage* buttons on the
 *Cache Management* page. If you still see it happening then it's probably a new
 bug, feel free to [open a bug report](https://github.com/nexcess/magento-turpentine/issues/new).
 
+### What does the "Varnish data to write over length limit by x characters" error mean?
+
+By default, Varnish limits CLI commands to 8192 characters. The generated VCL
+plus the command to use may exceed this limit (by the x amount).
+
+To fix it, Varnish needs to be started with ``-p cli_buffer=`16384``. How to add
+this option depends on your OS but for CentOS you would add it to ``DAEMON_OPTS``
+in ``/etc/sysconfig/varnish``.
+
 Upgrades
 --------
 
