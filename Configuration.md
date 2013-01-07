@@ -17,12 +17,18 @@ Once you're done configuring, head over to the
   * **Enable Varnish Debug Info**: Enable or disable Varnish specific debug
   information, including extra response headers. **It is a major security risk
   to leave this option enabled on a live site.** *VCL Change*
+  * **Enable AJAX Debug Info**: Enable or disable AJAX specific debug information,
+  including extra AJAX specific response headers.
   * **Enable ESI Debug Info**: Enable or disable ESI specific debug information,
   including extra ESI specific response headers.
   * **Enable Block Logging**: Enable or disable logging of block names that are
   potentially eligible for ESI injection. This is really only useful for debugging
   and for discovering the names of blocks when you want to add a new ESI cache
   policy and should be disabled otherwise as it has a performance penalty.
+  * **Enable AJAX Flash Messages**: Enable or disable the special handling
+  of the flash messages blocks (*messages* and *global_messages*). You may need
+  to disable this (and remove the related sections from the ESI layout) if you
+  have another extension that alters the behaviour of the flash messages.
 
 ### Servers
   * **Varnish Version**: You can explicitly choose which version of Varnish VCL

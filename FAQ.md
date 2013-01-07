@@ -2,6 +2,7 @@ Table of Contents
 -----------------
 
   - [General Questions](#general-questions)
+  - [Installation](#installation)
   - [Usage](#usage)
   - [Troubleshooting](#troubleshooting)
   - [Upgrades](#upgrades)
@@ -28,7 +29,19 @@ Yes they are, see this [issue](https://github.com/github/gollum/issues/380).
 Yep, see the [CHANGELOG](https://github.com/nexcess/magento-turpentine/blob/master/CHANGELOG.md).
 Note that changes for the next release are often added to the changelog before
 that release is ready to go out, so make sure you know what the latest actual
-release is (see the [downloads page](https://github.com/nexcess/magento-turpentine/downloads)).
+release is.
+
+Installation
+------------
+
+### I installed Turpentine but I don't see the config section!
+
+Refresh the Config, Layout, and Block HTML caches in ``System > Configuration``
+
+### Ok, I see the config sections but I get a 404 when selecting them!
+
+Turpentine adds some new permissions that don't get applied to your current
+session. Log out and log back in to fix.
 
 Usage
 -----
@@ -113,6 +126,18 @@ plus the command to use may exceed this limit (by the x amount).
 To fix it, Varnish needs to be started with ``-p cli_buffer=`16384``. How to add
 this option depends on your OS but for CentOS you would add it to ``DAEMON_OPTS``
 in ``/etc/sysconfig/varnish``.
+
+**UPDATE:** As of RELEASE-0.2.0 the generated VCL now has most white-space
+stripped which reduces the size down to ~5KB so this shouldn't be much of an issue
+anymore.
+
+### The pages in the admin added by another extension are being cached!
+
+By default, the admin panel URLs have the form ``/admin/<something>/``, some
+extensions don't put their URLs under the ``/admin/`` namespace, and instead
+use something else, like ``/extension_admin/<something>/``. Turpentine currently
+has no way of recognizing that those URLs are also part of the admin so they
+need to be added to the URL blacklist manually.
 
 Upgrades
 --------

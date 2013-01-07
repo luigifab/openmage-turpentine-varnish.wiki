@@ -62,8 +62,11 @@ Open the frontend ``turpentine_esi.xml`` layout file. Near the top you can read:
 ~~~~
 
 The ``<action method="setEsiOptions">`` instructs Magento that we want a
-specific caching policy on the ``cart_sidebar`` *block*. The ``cart_sidebar``
-*block* is defined in the base layout file `checkout.xml`.
+specific ESI caching policy on the ``cart_sidebar`` *block*. The ``cart_sidebar``
+*block* is defined in the base layout file `checkout.xml`. To use AJAX, you
+can use ``setAjaxOptions`` instead of ``setEsiOptions``, but note that currently
+AJAX requests are not cached and should really only be used for blocks that
+change very frequently (like on every page load).
 The caching policy for this block is defined in the `<params></params>` node.
 The `<params></params>` node contains all the parameters defining our caching
 policy.
@@ -84,7 +87,17 @@ Given the example below:
         <params>
             <cacheType>per-client | per-page | global</cacheType>
             <ttl>12345</ttl>
-            <registry_keys>current_product, current_category, my_custom_registry_key1, my_custom_registry_keyN</registry_keys>
+            <registry_keys>
+                <current_product/>
+                <current_category/>
+                <my_custom_registry_key1/>
+                <my_custom_registry_keyN/>
+            </registry_keys>
+            <dummy_blocks>
+                <root/>
+                <head/>
+                <another_block_name/>
+            </dummy_blocks>
         </params>
     </action>
 </block>
@@ -111,14 +124,33 @@ the given cacheType.
 
 ***
 
-`<registry_keys />`: Registry keys is a very special parameter, that I consider
-more like a Hack than a feature. It allows you to specify a set (1 or more) of
-registry keys (you know, `Mage::registry()` and `Mage::register()`) that your
-`<block></block>` is using. You can set 1 or multiple values. In case of
-multiple values, just separate them with a comma.
+`<registry_keys />`: Some blocks depend on values in Magento's registry
+(``Mage::registry()`` and ``Mage::register()``) when they are rendered. This
+parameter lets you specify which keys to preserve so they can be set again upon
+the ESI request. Note that if the value of the registry key you specify
+inherits from ``Mage_Core_Model_Abstract`` instead of serializing the entire
+model (which would make the ESI URL too long), only the model name and ID are
+saved, then the object is loaded during the ESI request. Each key also has two
+additional, optional parameters to help
+encode it in the ESI data: `<model/>` and `<idMethod/>`. The *model* should
+be the name of the model to use in case Turpentine can't automatically figure
+it out, in the same format that ``Mage::getModel()`` uses. The *idMethod* should
+probably almost never be needed, but is used to tell Turpentine what object method
+to use to get the objects ID from the database. Note that in most cases neither
+of these will need to be specified.
 
-        current_product
-        current_product, current_category
+~~~~
+    <registry_keys>
+        <key1/>
+        <key2>
+            <model>core/something</model>
+        </key2>
+        <key3>
+            <model>thirdparty/something_else</model>
+            <idMethod>getDatabaseId</idMethod>
+        </key3>
+    </registry_keys>
+~~~~
 
 ***
 
@@ -131,5 +163,9 @@ By using the `dummy_blocks` setting a basic *Mage_Core_Block_Template* block wil
 be created for the *head* block which lets the *customer_account_dashboard*
 block render without errors.
 
-        head
-        head, root
+~~~~
+    <dummy_blocks>
+        <head/>
+        <root/>
+    </dummy_blocks>
+~~~~
