@@ -42,7 +42,7 @@ HTTP request.
 
 ### Using Nginx
 
-See issue #35
+See [issue #35](https://github.com/nexcess/magento-turpentine/issues/35)
 
 ## Adjust Apache Configuration
 
