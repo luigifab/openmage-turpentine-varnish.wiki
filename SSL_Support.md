@@ -1,12 +1,15 @@
-This is a rough guide on how to add SSL support to your Varnish+Turpentine site,
-I haven't thoroughly tested this, just got it working on a dev site (with
-Pound 2.4 and Magento 1.7.0.2). This almost certainly won't work for versions of
-Magento < 1.6.2.0 .
+This is rough documentation on how to add SSL support to your Varnish+Turpentine
+site using either Pound or Nginx. It hasn't been thoroughly tested, but I did
+not find any notable problems with it on my dev site.
 
-Note that using https in the *unsecure* base URL will not work, Magento will
-get stuck in a redirect loop.
+**Caveats:**
+  - Requires Magento CE version >= 1.6.2.0 (or the equivilent version of Magento EE)
+  - Using HTTPS in the *unsecure* base URL will not work, Magento will get stuck
+  in a redirect loop (I was not able to find a simple way around this)
 
-### Setup Pound
+## Setup SSL Wrapper
+
+### Using Pound
 
 Example config:
 
@@ -37,14 +40,18 @@ line which disables SSLv2 and some weak ciphers for PCI compliance and the
 know that this request is secure even though Magento will see it as a plain
 HTTP request.
 
-### Adjust Apache Configuration
+### Using Nginx
+
+See issue #35
+
+## Adjust Apache Configuration
 
 Add to either Magento's ``.htaccess`` file or your VirtualHost:
 ~~~~
 SetEnvIf Ssl-Offloaded 1 HTTPS=on
 ~~~~
 
-### Adjust Magento Configuration
+## Adjust Magento Configuration
 
 Under ``System > Configuration > Web > Secure`` change the *Offloader header*
 value to ``HTTP_SSL_OFFLOADED`` (from the default ``SSL_OFFLOADED``) and make
