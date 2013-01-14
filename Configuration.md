@@ -29,6 +29,9 @@ Once you're done configuring, head over to the
   of the flash messages blocks (*messages* and *global_messages*). You may need
   to disable this (and remove the related sections from the ESI layout) if you
   have another extension that alters the behaviour of the flash messages.
+  * **Enable Site Crawler**: Enable to allow Turpentine to automatically warm
+  the cache on cache flushes
+  * **Enable Crawler Debug**: Enable debug info from the site crawler
 
 ### Servers
   * **Varnish Version**: You can explicitly choose which version of Varnish VCL
@@ -50,7 +53,7 @@ Once you're done configuring, head over to the
   ``/etc/varnish/default.vcl`` to the whatever you choose for this (or the default).
 
 ### Cache Purging
-  * **ESI Client Cache Purge Events:** The list of events that trigger ESI cache
+  * **ESI Client Cache Purge Events**: The list of events that trigger ESI cache
   purges for a specific client (session). This should only need to be changed
   if another third-party extension adds events that should trigger the ESI client
   cache clear.
