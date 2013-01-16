@@ -17,9 +17,9 @@ These have been reported to work, please open a bug report if you find otherwise
 
 ### Webservers
 
-    - Apache 2.2
-    - Litespeed
-    - Nginx
+  - Apache 2.2
+  - Litespeed
+  - Nginx
 
 ### Magento Extensions
 
@@ -31,17 +31,17 @@ These are known not to work, use them at your own risk.
 
 ### Webservers
 
-    - Apache's [mod_pagespeed](http://code.google.com/p/modpagespeed/): See
-    [issue #37](https://github.com/nexcess/magento-turpentine/issues/37)
+  - Apache's [mod_pagespeed](http://code.google.com/p/modpagespeed/): See
+  [issue #37](https://github.com/nexcess/magento-turpentine/issues/37)
 
 ### Magento Extensions
 
-    - Inchoo AJAX Messages (may not be the exact name): Conflicts with
-    Turpentine's AJAX message handling
+  - Inchoo AJAX Messages (may not be the exact name): Conflicts with
+  Turpentine's AJAX message handling
 
 ### Magento Features
 
-    - Built-in Full Page Cache (FPC): A hit on Magento's FPC will not generate
-    a new session, which causes Varnish to pass through requests until a visitor
-    *does* get a new session. Nothing should actually break, it just doesn't
-    run optimally
+  - Built-in Full Page Cache (FPC): A hit on Magento's FPC will not generate
+  a new session, which causes Varnish to pass through requests until a visitor
+  *does* get a new session. Nothing should actually break, it just doesn't
+  run optimally
