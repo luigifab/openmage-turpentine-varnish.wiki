@@ -31,8 +31,10 @@ These are known not to work, use them at your own risk.
 
 ### Webservers
 
-  - Apache's [mod_pagespeed](http://code.google.com/p/modpagespeed/): See
-  [issue #37](https://github.com/nexcess/magento-turpentine/issues/37)
+  - Apache+[mod_pagespeed](http://code.google.com/p/modpagespeed/): Specifically
+  the *remove_comments* filter requires ``ModPagespeedRetainComment "esi*"`` and
+  the *defer_javascript* filter is just incompatible with Turpentine's AJAX flash
+  messages. See [issue #37](https://github.com/nexcess/magento-turpentine/issues/37)
 
 ### Magento Extensions
 
