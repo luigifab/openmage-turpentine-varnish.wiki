@@ -92,7 +92,7 @@ Once you're done configuring, head over to the
   version and OS. Enabling this adds another header to the request
   (X-Varnish-User-Agent) containing a simplified version of the User-Agent header.
   This increases the Varnish hit-rate while still allowing the cache to vary by
-  browser.
+  browser (including mobile browsers).
   * **Normalize Host**: Enabling this setting makes Varnish rewrite the Host
   header of a request to a specific domain. This can be helpful to prevent
   duplicate entries in the cache (for http://example.com/somepage and

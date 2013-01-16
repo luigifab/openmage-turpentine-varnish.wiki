@@ -21,8 +21,9 @@ There are a couple of options for this:
   **Note** If you install with modman you should also set `System >
 Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
 
-3) Clear the *Config*, *Layout*, and *Block HTML* caches in ``System > Cache Management``,
-then logout and log back in.
+3) Clear the *Config*, *Layout*, and *Block HTML* caches and disable the
+*Full Page Cache* cache (if it is available and enabled) in
+``System > Cache Management``, then logout and log back in.
 
 4) Installation done! Head over to the
 [Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.

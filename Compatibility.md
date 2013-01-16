@@ -1,0 +1,47 @@
+Turpentine is somewhat complex, and affects a rather core part of Magento so
+it may be incompatible with some other extensions. Additionally, some webservers
+or webserver modules may not play nicely together with Varnish. This page is
+an attempt to document both what works, and what doesn't.
+
+Most webservers should just work behind Varnish. Generally the exceptions will
+be when the webserver tries to be too "smart" and modifies the generated HTML.
+
+Most extensions should work, though they may require modifications to the
+``turpentine_esi_custom.xml`` layout file if they add blocks or pages that
+shouldn't be cached. Exceptions would include other caching extensions, and
+extensions that override or alter the behavior of the *messages* block.
+
+## Known Compatible
+
+These have been reported to work, please open a bug report if you find otherwise.
+
+### Webservers
+
+    - Apache 2.2
+    - Litespeed
+    - Nginx
+
+### Magento Extensions
+
+*None at this time*
+
+## Known Incompatible
+
+These are known not to work, use them at your own risk.
+
+### Webservers
+
+    - Apache's [mod_pagespeed](http://code.google.com/p/modpagespeed/): See
+    [issue #37](https://github.com/nexcess/magento-turpentine/issues/37)
+
+### Magento Extensions
+
+    - Inchoo AJAX Messages (may not be the exact name): Conflicts with
+    Turpentine's AJAX message handling
+
+### Magento Features
+
+    - Built-in Full Page Cache (FPC): A hit on Magento's FPC will not generate
+    a new session, which causes Varnish to pass through requests until a visitor
+    *does* get a new session. Nothing should actually break, it just doesn't
+    run optimally

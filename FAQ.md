@@ -31,6 +31,11 @@ Note that changes for the next release are often added to the changelog before
 that release is ready to go out, so make sure you know what the latest actual
 release is.
 
+### Will Turpentine work with extension XYZ?
+
+It depends, see the [compatibility list](https://github.com/nexcess/magento-turpentine/wiki/Compatibility),
+or open a ticket if you can't find it there.
+
 Installation
 ------------
 
