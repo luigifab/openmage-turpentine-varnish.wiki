@@ -40,6 +40,7 @@ These are known not to work, use them at your own risk.
 
   - Inchoo AJAX Messages (may not be the exact name): Conflicts with
   Turpentine's AJAX message handling
+  - Web and People Custom Menu: Menu does not display when varnish cache is enabled.
 
 ### Magento Features
 
