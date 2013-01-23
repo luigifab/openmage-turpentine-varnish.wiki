@@ -48,3 +48,11 @@ These are known not to work, use them at your own risk.
   a new session, which causes Varnish to pass through requests until a visitor
   *does* get a new session. Nothing should actually break, it just doesn't
   run optimally
+
+### Misc
+  - Note regarding simple webserver authorization: Using this extension, Varnish will pass any requests that have an Authorization header directly to the webserver. Meaning that those requests will not be cached.
+
+
+
+
+
