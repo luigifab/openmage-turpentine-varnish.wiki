@@ -18,7 +18,9 @@ These have been reported to work, please open a bug report if you find otherwise
 ### Webservers
 
   - Apache 2.2
-  - Litespeed
+  - Litespeed: Note that you may need to disable the Keep-Alive functionality
+  as it is buggy and can result in random 404s for ESI blocks and/or "ESI processing
+  not enabled" messages.
   - Nginx
 
 ### Magento Extensions
