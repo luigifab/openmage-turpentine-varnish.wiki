@@ -4,6 +4,10 @@ corresponding pages in Varnish. The cache can manually be flushed by going to
 the ``System > Cache Management`` page in the Magento admin and flushing the
 *Varnish Pages* cache (or the *Varnish ESI Blocks* cache for just the ESI blocks).
 
+Note that you may get an error when enabling the *Varnish Pages* and/or
+*Varnish ESI Blocks* cache types the first time after installing. If so, just
+refresh the *Cache Management* page and try again, it should not come up again.
+
 The *Flush Magento Cache* and *Flush Cache Storage* buttons will also do full
 Varnish cache flushes, and the *Flush Catalog Images Cache* and *Flush
 JavaScript/CSS Cache* buttons will do corresponding flushes for Varnish.
