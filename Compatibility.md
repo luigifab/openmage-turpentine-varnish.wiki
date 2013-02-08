@@ -18,12 +18,15 @@ These have been reported to work, please open a bug report if you find otherwise
 ### Webservers
 
   - Apache 2.2
-  - Litespeed
+  - Litespeed: Note that you may need to disable the Keep-Alive functionality
+  as it is buggy and can result in random 404s for ESI blocks and/or "ESI processing
+  not enabled" messages.
   - Nginx
 
 ### Magento Extensions
 
-*None at this time*
+  - GT_Speed
+  - Netzarbeiter_Cache
 
 ## Known Incompatible
 
@@ -40,10 +43,19 @@ These are known not to work, use them at your own risk.
 
   - Inchoo AJAX Messages (may not be the exact name): Conflicts with
   Turpentine's AJAX message handling
+  - Web and People Custom Menu: Menu does not display when varnish cache is enabled.
 
 ### Magento Features
 
   - Built-in Full Page Cache (FPC): A hit on Magento's FPC will not generate
   a new session, which causes Varnish to pass through requests until a visitor
-  *does* get a new session. Nothing should actually break, it just doesn't
-  run optimally
+  *does* get a new session. This causes ESI includes to not be parsed as the FPC
+  hit does not include the header that tells Varnish to do ESI processing.
+
+### Misc
+  - Note regarding simple webserver authorization: Using this extension, Varnish will pass any requests that have an Authorization header directly to the webserver. Meaning that those requests will not be cached.
+
+
+
+
+
