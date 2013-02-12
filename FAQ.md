@@ -10,12 +10,6 @@ Table of Contents
 General Questions
 -----------------
 
-### Will Turpentine work in a shared hosting environment?
-
-This depends on the specific environment but probably not. Turpentine requires
-management access to the Varnish daemon to apply it's generated configuration
-and most shared hosts are not going to allow this.
-
 ### What's with the name?
 
 I like puns.
@@ -35,6 +29,12 @@ release is.
 
 It depends, see the [compatibility list](https://github.com/nexcess/magento-turpentine/wiki/Compatibility),
 or open a ticket if you can't find it there.
+
+### Will Turpentine work in a shared hosting environment?
+
+This depends on the specific environment but probably not. Turpentine requires
+management access to the Varnish daemon to apply it's generated configuration
+and most shared hosts are not going to allow this.
 
 Installation
 ------------
@@ -63,6 +63,13 @@ each one (once). Run like so:
 ~~~~
 $ ./util/warm-cache.sh http://example.com/sitemap.xml
 ~~~~
+
+### I want to do some special stuff in the VCL, how do I avoid my changes being lost on an upgrade?
+
+As of 0.4.0 you can put your customizations in
+``app/code/community/Nexcessnet/Turpentine/misc/custom_include.vcl``, and
+Turpentine will automatically include that file at the top of the generated
+VCL.
 
 Troubleshooting
 ---------------
