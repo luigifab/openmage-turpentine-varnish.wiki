@@ -15,7 +15,7 @@ A cache policy will generally look something like this:
 <reference name="header">
     <action method="setEsiOptions">
         <params>
-            <cacheType>per-client</cacheType>
+            <access>private</access>
         </params>
     </action>
 </reference>
@@ -55,7 +55,7 @@ Open the frontend ``turpentine_esi.xml`` layout file. Near the top you can read:
 <reference name="cart_sidebar">
     <action method="setEsiOptions">
         <params>
-            <cacheType>per-client</cacheType>
+            <access>private</access>
         </params>
     </action>
 </reference>
@@ -64,16 +64,16 @@ Open the frontend ``turpentine_esi.xml`` layout file. Near the top you can read:
 The ``<action method="setEsiOptions">`` instructs Magento that we want a
 specific ESI caching policy on the ``cart_sidebar`` *block*. The ``cart_sidebar``
 *block* is defined in the base layout file `checkout.xml`. To use AJAX, you
-can use ``setAjaxOptions`` instead of ``setEsiOptions``, but note that currently
+can use ``<method>ajax</method>``, but note that currently
 AJAX requests are not cached and should really only be used for blocks that
 change very frequently (like on every page load).
 The caching policy for this block is defined in the `<params></params>` node.
 The `<params></params>` node contains all the parameters defining our caching
 policy.
 
-In this case, we only have one parameter called `<cacheType></cacheType>`. This
+In this case, we only have one parameter called `<access></access>`. This
 parameters indicates to Magento which type of caching we want on the block. In
-this case, the type of caching is `per-client`. `per-client` means that we want
+this case, the type of caching is `private`. `private` means that we want
 Varnish to cache a **different** version of the `<block></block>` for **each**
 client.
 
@@ -85,7 +85,9 @@ Given the example below:
 <block name="my_block" type="mycompany/myblock">
     <action method="setEsiOptions">
         <params>
-            <cacheType>per-client | per-page | global</cacheType>
+            <method>ajax | esi</method>
+            <access>private | public</access>
+            <scope>page | global</scope>
             <ttl>12345</ttl>
             <registry_keys>
                 <current_product/>
@@ -105,11 +107,24 @@ Given the example below:
 
 ***
 
-`<cacheType />`: Can take **one** and **only one** of the following values
+`<method />`: Can take **one** and **only one** of the following values
 
-        per-client  : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
-        per-page    : one version of a block is stored per URL of a page (the url of the page determines which cached version of the block is served to the client)
-        global      : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
+        esi  : Load the block using Varnish's ESI capabilities. The inclusion is not visible to the client
+        ajax : Load the block using an AJAX request. The block will only be loaded after the rest of the page is loaded and the loading is visible to the client
+
+***
+
+`<access />`: Can take **one** and **only one** of the following values
+
+        private : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
+        public  : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
+
+***
+
+`<scope />`: Can take **one** and **only one** of the following values
+
+        page   : one version of the block is cached per page (identified by the URL)
+        global : one version of the block is stored for the entire site
 
 ***
 
@@ -119,8 +134,10 @@ Given the example below:
         259200 (3 days)
         604800 (1 week)
 
-If no ttl is set, by default it will be set to the configured default TTL for
-the given cacheType.
+The default ttl if not specified is a little complex: If *access* is **private**,
+then if *method* is **ajax** the default ttl is 0 (not cached) otherwise the
+default cookie expiration time is used. If *access* is **global** then the default
+page TTL is used (regardless of *method*).
 
 ***
 
