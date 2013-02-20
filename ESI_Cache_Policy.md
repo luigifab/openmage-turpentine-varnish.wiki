@@ -82,7 +82,7 @@ client.
 Given the example below:
 
 ~~~~
-<block name="my_block" type="mycompany/myblock">
+<reference name="my_block" type="mycompany/myblock">
     <action method="setEsiOptions">
         <params>
             <method>ajax | esi</method>
@@ -102,7 +102,7 @@ Given the example below:
             </dummy_blocks>
         </params>
     </action>
-</block>
+</reference>
 ~~~~
 
 ***
