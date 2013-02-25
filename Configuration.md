@@ -1,5 +1,5 @@
 Many of the options should be self-explanatory but we'll walk through them for
-the sake of complete-ness. All of the configuration is done through Magento's
+the sake of completeness. All of the configuration is done through Magento's
 standard ``Admin > System > Configuration`` menu, in the *Varnish Options* and
 *Caching Options* pages of the **Turpentine** section.
 
@@ -14,13 +14,9 @@ Once you're done configuring, head over to the
 ## Varnish Options
 
 ### General Options
-  * **Enable Varnish Debug Info**: Enable or disable Varnish specific debug
+  * **Enable Debug Info**: Enable or disable debug
   information, including extra response headers. **It is a major security risk
   to leave this option enabled on a live site.** *VCL Change*
-  * **Enable AJAX Debug Info**: Enable or disable AJAX specific debug information,
-  including extra AJAX specific response headers.
-  * **Enable ESI Debug Info**: Enable or disable ESI specific debug information,
-  including extra ESI specific response headers.
   * **Enable Block Logging**: Enable or disable logging of block names that are
   potentially eligible for ESI injection. This is really only useful for debugging
   and for discovering the names of blocks when you want to add a new ESI cache
@@ -51,12 +47,6 @@ Once you're done configuring, head over to the
   ``/etc/varnish/default.vcl`` as Magento will not likely have write access to
   that location (and probably shouldn't either). You should instead symlink
   ``/etc/varnish/default.vcl`` to the whatever you choose for this (or the default).
-
-### Cache Purging
-  * **ESI Client Cache Purge Events**: The list of events that trigger ESI cache
-  purges for a specific client (session). This should only need to be changed
-  if another third-party extension adds events that should trigger the ESI client
-  cache clear.
 
 ##  Caching Options
 
@@ -121,15 +111,6 @@ about-us,30
 products/.*,40</pre>
   * **Static File TTL**: This is the TTL for static files (things like CSS,
   Javascript, and images). See the **Static Asset Extensions** setting.
-  * **ESI Global TTL**: The default TTL for globally cached ESI blocks.
-  * **ESI Per-page TTL**: The default TTL for per-page cached ESI blocks.
-  * **ESI Per-client TTL**: The default TTL for per-client cached ESI blocks. Note that
-  this should be set relatively low to keep from using large amounts of cache
-  storage.
-  * **Cache Hit Extension Time**: The amount of time (in seconds) to add to an
-  object's TTL on a cache hit. This lets you set the default TTLs lower while
-  still keeping frequently used objects in the cache. This number should be kept
-  very low since the time is added on each cache hit.
 
 ### URL-based Caching
   * **URL Blacklist**: This is a list of URL patterns (relative to the Magento
