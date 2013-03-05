@@ -11,7 +11,7 @@ on different pages (via handles).
 
 A cache policy will generally look something like this:
 
-~~~~
+~~~~xml
 <reference name="header">
     <action method="setEsiOptions">
         <params>
@@ -51,7 +51,7 @@ Let's use this predefined policy as an example.
 
 Open the frontend ``turpentine_esi.xml`` layout file. Near the top you can read:
 
-~~~~
+~~~~xml
 <reference name="cart_sidebar">
     <action method="setEsiOptions">
         <params>
@@ -81,7 +81,7 @@ client.
 
 Given the example below:
 
-~~~~
+~~~~xml
 <block name="my_block" type="mycompany/myblock">
     <action method="setEsiOptions">
         <params>
@@ -100,6 +100,9 @@ Given the example below:
                 <head/>
                 <another_block_name/>
             </dummy_blocks>
+            <flush_events>
+                <sales_quote_save_after/>
+            </flush_events>
         </params>
     </action>
 </block>
@@ -156,7 +159,7 @@ probably almost never be needed, but is used to tell Turpentine what object meth
 to use to get the objects ID from the database. Note that in most cases neither
 of these will need to be specified.
 
-~~~~
+~~~~xml
     <registry_keys>
         <key1/>
         <key2>
@@ -180,9 +183,22 @@ By using the `dummy_blocks` setting a basic *Mage_Core_Block_Template* block wil
 be created for the *head* block which lets the *customer_account_dashboard*
 block render without errors.
 
-~~~~
+~~~~xml
     <dummy_blocks>
         <head/>
         <root/>
     </dummy_blocks>
+~~~~
+
+***
+
+`<flush_events />`: A list of events that should cause the block to be flushed
+in the cache. Note that this currently only works for *private* access blocks,
+*public* access blocks will only be flushed by regular cache flushing methods.
+
+~~~~xml
+    <flush_events>
+        <event_name_one/>
+        <event_name_two/>
+    </flush_events>
 ~~~~
