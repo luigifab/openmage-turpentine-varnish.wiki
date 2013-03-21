@@ -71,6 +71,12 @@ As of 0.4.0 you can put your customizations in
 Turpentine will automatically include that file at the top of the generated
 VCL.
 
+### I'm using varnishncsa to generate logs and the ESI URLs are cut off, how do I get the full URL in the logs?
+
+The URLs in Varnish's log entries are limited to 255 characters by default, you'll
+need to change the `shm_reclen` parameter. Doing this is distribution specific,
+but will probably involve editing `/etc/init.d/varnishd` or `/etc/sysconfig/varnish`.
+
 Troubleshooting
 ---------------
 
