@@ -36,6 +36,17 @@ This depends on the specific environment but probably not. Turpentine requires
 management access to the Varnish daemon to apply it's generated configuration
 and most shared hosts are not going to allow this.
 
+### Why do I need to disable Magento's Full Page Cache (FPC) for Turpentine?
+
+On a FPC cache hit, Magento runs very little PHP code. Instead it basically just
+spits out the cached page from disk (or memcached, redis, etc). With Turpentine,
+this is a problem because Turpentine normally adds some headers to tell Varnish
+what is and isn't OK to cache, and whether Varnish should do ESI processing on
+the response (for ESI included blocks). This results in the FPC caching a page
+with ESI injected blocks, but Varnish doesn't run the ESI processing on the
+page which effectively means those blocks are missing from the page. Additionally,
+it can result in Varnish caching pages it shouldn't, like the customer login page.
+
 Installation
 ------------
 
