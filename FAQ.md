@@ -7,16 +7,11 @@ Table of Contents
   - [Troubleshooting](#troubleshooting)
   - [Upgrades](#upgrades)
 
-General Questions
------------------
+## <a name="wiki-general-questions" />General Questions
 
 ### What's with the name?
 
 I like puns.
-
-### The Table of Contents links are broken on this page!
-
-Yes they are, see this [issue](https://github.com/github/gollum/issues/380).
 
 ### Is there a list of the changes in each release somewhere?
 
@@ -47,8 +42,7 @@ with ESI injected blocks, but Varnish doesn't run the ESI processing on the
 page which effectively means those blocks are missing from the page. Additionally,
 it can result in Varnish caching pages it shouldn't, like the customer login page.
 
-Installation
-------------
+## <a name="wiki-installation" />Installation
 
 ### I installed Turpentine but I don't see the config section!
 
@@ -59,8 +53,7 @@ Refresh the Config, Layout, and Block HTML caches in ``System > Configuration``
 Turpentine adds some new permissions that don't get applied to your current
 session. Log out and log back in to fix.
 
-Usage
------
+## <a name="wiki-usage"/>Usage
 
 ### How do I "warm" the cache?
 
@@ -71,7 +64,7 @@ user agent to the ``Crawler User Agents`` setting.
 **UPDATE:** There is now also a bash script in the repo under the ``util/``
 directory that will read URLs from your site's sitemap and use siege to hit
 each one (once). Run like so:
-~~~~
+~~~~console
 $ ./util/warm-cache.sh http://example.com/sitemap.xml
 ~~~~
 
@@ -88,8 +81,7 @@ The URLs in Varnish's log entries are limited to 255 characters by default, you'
 need to change the `shm_reclen` parameter. Doing this is distribution specific,
 but will probably involve editing `/etc/init.d/varnishd` or `/etc/sysconfig/varnish`.
 
-Troubleshooting
----------------
+## <a name="wiki-troubleshooting" />Troubleshooting
 
 ### I installed Turpentine but siege/ab/etc aren't showing a speed increase!
 
@@ -118,7 +110,7 @@ distro packages Varnish will use the contents of ``/etc/varnish/secret``,
 which by default contains a UUID **with a newline at the end**. The newline must
 be added in the config option by using ``\n`` in it's place. For example:
 
-~~~~
+~~~~console
 # cat /etc/varnish/secret
 754bca59-a8ed-4057-95fa-6d4c73d09e62
 #
@@ -168,8 +160,7 @@ use something else, like ``/extension_admin/<something>/``. Turpentine currently
 has no way of recognizing that those URLs are also part of the admin so they
 need to be added to the URL blacklist manually.
 
-Upgrades
---------
+## <a name="wiki-upgrades" />Upgrades
 
 ### I upgraded the extension and all my settings got reset!
 
@@ -187,4 +178,3 @@ saving settings after making changes to the Varnish Options or Caching Options
 will apply and save the Varnish configuration. The Varnish configuration can
 still be downloaded, see the "Download Varnish Config" button on the Cache
 Management page.
-
