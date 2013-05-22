@@ -14,6 +14,9 @@ Once you're done configuring, head over to the
 ## Varnish Options
 
 ### General Options
+  * **Apply VCL On Config Change**: Enable or disable automatic generation
+  and application of the new VCL on the *Varnish Options* or *Caching Options*
+  sections
   * **Enable Debug Info**: Enable or disable debug
   information, including extra response headers. **It is a major security risk
   to leave this option enabled on a live site.** *VCL Change*
@@ -47,6 +50,9 @@ Once you're done configuring, head over to the
   ``/etc/varnish/default.vcl`` as Magento will not likely have write access to
   that location (and probably shouldn't either). You should instead symlink
   ``/etc/varnish/default.vcl`` to the whatever you choose for this (or the default).
+  * **Custom VCL File Location**: Set the location for the custom VCL include
+  file. The contents of this file will be included at the top of the generated
+  VCL if it exists
 
 ##  Caching Options
 
