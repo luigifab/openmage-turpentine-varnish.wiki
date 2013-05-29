@@ -16,7 +16,7 @@ There are a couple of options for this:
   with the extension key:
   ``http://connect20.magentocommerce.com/community/Nexcessnet_Turpentine``
   * Install with [modman](https://github.com/colinmollenhour/modman). You would
-  just need to use: ``modman clone https://github.com/nexcess/magento-turpentine.git``
+  just need to use: ``modman https://github.com/nexcess/magento-turpentine.git clone``
 
   **Note** If you install with modman you should also set `System >
 Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
