@@ -28,7 +28,7 @@ blocks in a default Magento installation.
 
 You can define a cache policy in any layout file, but I would recommend putting
 any that are specific to your site/store in
-``app/design/frontend/base/default/layout/turpentine_esi_custom.xml`` so that
+``app/design/frontend/base/default/layout/local.xml`` so that
 your changes are not overwritten on an extension upgrade.
 
 ### How do I define a caching policy?
