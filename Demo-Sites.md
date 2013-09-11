@@ -10,5 +10,6 @@ Nexcess.net SIP-400 plan demo site. Runs the latest version of Turpentine. See [
 * * *
 
 Feel free to list your site here if you use Turpentine:
-
+  * [American Legacy Fishing] (http://www.americanlegacyfishing.com) Semi-Dedicated at Crucial Webhost 8CPU Cores 6.1GB, SSD, Varnish+LiteSpeed+Percona
   * [Example link text](http://example.com/link) Brief description of hardware
+ 
