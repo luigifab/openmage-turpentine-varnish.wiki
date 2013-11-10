@@ -14,7 +14,7 @@ There are a couple of options for this:
   Magento Connect Downloader or Magento's *mage* command.
   * Install through [Magento Connect](http://www.magentocommerce.com/magento-connect/turpentine-6332.html)
   with the extension key:
-  ``http://connect20.magentocommerce.com/community/Nexcessnet_Turpentine``
+  ``http://connect20.magentocommerce.com/community/ Nexcessnet_Turpentine``
   * Install with [modman](https://github.com/colinmollenhour/modman). You would
   just need to use: ``modman https://github.com/nexcess/magento-turpentine.git clone``
 
