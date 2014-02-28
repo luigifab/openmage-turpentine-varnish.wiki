@@ -144,7 +144,7 @@ bug, feel free to [open a bug report](https://github.com/nexcess/magento-turpent
 By default, Varnish limits CLI commands to 8192 characters. The generated VCL
 plus the command to use may exceed this limit (by the x amount).
 
-To fix it, Varnish needs to be started with ``-p cli_buffer=`16384``. How to add
+To fix it, Varnish needs to be started with ``-p cli_buffer=16384``. How to add
 this option depends on your OS but for CentOS you would add it to ``DAEMON_OPTS``
 in ``/etc/sysconfig/varnish``.
 
@@ -178,3 +178,10 @@ saving settings after making changes to the Varnish Options or Caching Options
 will apply and save the Varnish configuration. The Varnish configuration can
 still be downloaded, see the "Download Varnish Config" button on the Cache
 Management page.
+
+### I upgraded to Turpentine 0.6+ and are the "Add to Cart" buttons look broken!
+
+The addition of CSRF protection to some buttons in Magento CE 1.8+ and EE 1.13+ 
+require a small change to Varnish's configuration to make it start with ``-p esi_syntax=0x2``. 
+How to add this option depends on your OS but for CentOS you would add it to ``DAEMON_OPTS``
+in ``/etc/sysconfig/varnish``.
