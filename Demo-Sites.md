@@ -2,9 +2,10 @@
 
 Nexcess.net SIP-400 plan demo site. Runs the latest version of Turpentine. See [our plan page](https://www.nexcess.net/magento-hosting#sip-400) for hardware specs.
 
-### [magentohosting.pro](http://magentohosting.pro/) (Dutch)
+### [magentohosting.pro](http://magentohosting.pro/)
 
-  * [Any Lamp](http://www.any-lamp.com/) Dedicated 6C Xeon, 64G, BBU SAS Raid-1, Varnish+Apache+NginX [installed by Jeroen Vermeulen](http://www.jeroenvermeulen.eu/)
+  * [Any Lamp](http://www.any-lamp.com/) Dedicated 12C Xeon, 128G, BBU SAS Raid-1, Varnish+Apache
+  * [Handyfloor](http://www.handyfloor.nl/) Shared 12C Xeon, 128G, BBU SAS Raid-1, Varnish+Apache
   * [Demo Shop](http://fastshop.jeroenvermeulen.eu/) Shared 8C Xeon, 32G, BBU SAS Raid-1, Varnish+Apache
 
 ### [Kega.nl](http://www.kega.nl/) (Dutch)
