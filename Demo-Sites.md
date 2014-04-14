@@ -6,7 +6,7 @@ Nexcess.net SIP-400 plan demo site. Runs the latest version of Turpentine. See [
 
   * [Any Lamp](http://www.any-lamp.com/) Dedicated 12C Xeon, 128G, BBU SAS Raid-1, Varnish+Apache
   * [Handyfloor](http://www.handyfloor.nl/) Shared 12C Xeon, 128G, BBU SAS Raid-1, Varnish+Apache
-  * [Demo Shop](http://fastshop.jeroenvermeulen.eu/) Shared 8C Xeon, 32G, BBU SAS Raid-1, Varnish+Apache
+  * [Demo Shop](http://fastshop.jeroenvermeulen.eu/) Shared 8C Xeon, 64G, BBU SAS Raid-1, Varnish+Apache
 
 ### [Kega.nl](http://www.kega.nl/) (Dutch)
 
