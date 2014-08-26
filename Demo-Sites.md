@@ -20,5 +20,6 @@ Feel free to list your site here if you use Turpentine:
   * [American Legacy Fishing] (http://www.americanlegacyfishing.com) Semi-Dedicated at Crucial Webhost 8CPU Cores 6.1GB, SSD, Varnish+LiteSpeed+Percona
   * [Todo Un Placer] (http://www.todounplacer.es) VPS Ubuntu Varnish+Nginx+MariaDB
   * [Muebles Outlet] (http://www.mueblesoutlet.es) VPS Ubuntu SDD 2CPU Varnish+Nginx+Percona
+  * [Cornerstone Jewelry Designs] (http://www.cornerstonejewelrydesigns.com) VPS (Digital Ocean - SSD, 2CPU, 4gb ram) Ubuntu Varnish+Apache
   * [Example link text](http://example.com/link) Brief description of hardware
  
