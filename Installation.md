@@ -1,6 +1,6 @@
 1. Install [Varnish](https://www.varnish-cache.org/)
 
-    You can use any version of Varnish >= 2.1. The
+    You can use any version of Varnish >= 2.1 (Not 4). The
     Varnish website provides binary packages for most common distros or you can
     compile it from source. After installing, go ahead and start Varnish with the
     default VCL (configuration file) and make sure the management interface is turned on
