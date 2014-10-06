@@ -21,5 +21,6 @@ Feel free to list your site here if you use Turpentine:
   * [Todo Un Placer] (http://www.todounplacer.es) VPS Ubuntu Varnish+Nginx+MariaDB
   * [Muebles Outlet] (http://www.mueblesoutlet.es) VPS Ubuntu SDD 2CPU Varnish+Nginx+Percona
   * [Cornerstone Jewelry Designs] (http://www.cornerstonejewelrydesigns.com) VPS (Digital Ocean - SSD, 2CPU, 4gb ram) Ubuntu Varnish+Apache
+  * [Custom Window Shades] (http://www.customwindowshades.com) VPS Ubuntu 2CPU SSD Varnish+Nginx
   * [Example link text](http://example.com/link) Brief description of hardware
  
