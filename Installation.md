@@ -31,5 +31,7 @@ Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
 *Full Page Cache* cache (if it is available and enabled) in
 ``System > Cache Management``, then logout and log back in.
 
+Question: disable Lest_FPC too?
+
 4. Installation done! Head over to the
 [Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.
