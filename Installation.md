@@ -13,6 +13,11 @@
     is recommended. How to add these options depends on your OS but for CentOS you would add it to 
     `DAEMON_OPTS` in `/etc/sysconfig/varnish`.
 
+For CentOS
+`nano /etc/sysconfig/varnish`
+`ctrl W` and search for uncommented version of `DAEMON_OPTS`
+Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS` 
+
 2. Install this plugin
 
     There are a couple of options for this:
