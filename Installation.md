@@ -6,7 +6,7 @@
     default VCL (configuration file) and make sure the management interface is turned on
     (port 6082 by default).
 
-2. Configure Varnish
+1. Configure Varnish
 
     Recent versions of Turpentine now require a small addition to Varnish's configuration. You'll
     need to make Varnish start up with the `-p esi_syntax=0x2` option, and adding `-p cli_buffer=16384`
@@ -14,15 +14,13 @@
     `DAEMON_OPTS` in `/etc/sysconfig/varnish`. Make sure you add the \ at the end of the line if you 
     are putting them before the last option line.
 
-For CentOS
-`nano /etc/sysconfig/varnish`
-`ctrl W` and search for uncommented version of `DAEMON_OPTS`
-Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS`
+    For CentOS: `nano /etc/sysconfig/varnish`, then `ctrl W` and search for uncommented version of `DAEMON_OPTS`
+    Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS`
 
 3. Start Varnish
 
-In CentOS: `service varnish start`
-Then to ensure it comes on at boot: `chkconfig varnish on`
+    In CentOS: `service varnish start`
+    Then to ensure it comes on at boot: `chkconfig varnish on`
 
 4. Install this plugin
 
@@ -42,7 +40,6 @@ Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
 *Full Page Cache* cache (if it is available and enabled) in
 ``System > Cache Management``, then logout and log back in.
 
-Question: disable Lest_FPC too?
+    Question: disable Lest_FPC too?
 
-6. Installation done! Head over to the
-[Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.
+1. Installation done! Head over to the [Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.
