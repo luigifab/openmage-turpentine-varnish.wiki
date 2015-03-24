@@ -1,4 +1,4 @@
-1. Install [Varnish](https://www.varnish-cache.org/)
+1. Install [Varnish](https://www.varnish-cache.org/), but make sure you install a version above 2.1 and below 4.
 
     You can use any version of Varnish >= 2.1 (Not 4). The
     Varnish website provides binary packages for most common distros or you can
@@ -11,32 +11,38 @@
     Recent versions of Turpentine now require a small addition to Varnish's configuration. You'll
     need to make Varnish start up with the `-p esi_syntax=0x2` option, and adding `-p cli_buffer=16384`
     is recommended. How to add these options depends on your OS but for CentOS you would add it to 
-    `DAEMON_OPTS` in `/etc/sysconfig/varnish`.
+    `DAEMON_OPTS` in `/etc/sysconfig/varnish`. Make sure you add the \ at the end of the line if you 
+    are putting them before the last option line.
 
 For CentOS
 `nano /etc/sysconfig/varnish`
 `ctrl W` and search for uncommented version of `DAEMON_OPTS`
-Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS` 
+Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS`
 
-2. Install this plugin
+3. Start Varnish
+
+In CentOS: `service varnish start`
+Then to ensure it comes on at boot: `chkconfig varnish on`
+
+4. Install this plugin
 
     There are a couple of options for this:
       * Download and install the tarball package from the Downloads page on GitHub
       (note that this is not the "Download as tar.gz" button) and install through
       Magento Connect Downloader or Magento's *mage* command.
       * Install through [Magento Connect](http://www.magentocommerce.com/magento-connect/turpentine-6332.html)
-      with the extension key: ``http://connect20.magentocommerce.com/community/ Nexcessnet_Turpentine``
+      with the extension key: ``http://connect20.magentocommerce.com/community/Nexcessnet_Turpentine``
       * Install with [modman](https://github.com/colinmollenhour/modman). You would
       just need to use: ``modman clone https://github.com/nexcess/magento-turpentine.git``
 
   **Note** If you install with modman you should also set `System >
 Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
 
-3. Clear the *Config*, *Layout*, and *Block HTML* caches and disable the
+5. Clear the *Config*, *Layout*, and *Block HTML* caches and disable the
 *Full Page Cache* cache (if it is available and enabled) in
 ``System > Cache Management``, then logout and log back in.
 
 Question: disable Lest_FPC too?
 
-4. Installation done! Head over to the
+6. Installation done! Head over to the
 [Configuration](/nexcess/magento-turpentine/wiki/Configuration) page.
