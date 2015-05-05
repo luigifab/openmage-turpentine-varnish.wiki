@@ -103,6 +103,7 @@ Given the example below:
             <flush_events>
                 <sales_quote_save_after/>
             </flush_events>
+            <only_cache_if>none | no_text</only_cache_if>
         </params>
     </action>
 </reference>
@@ -202,3 +203,9 @@ in the cache. Note that this currently only works for *private* access blocks,
         <event_name_two/>
     </flush_events>
 ~~~~
+
+***
+
+`<only_cache_if>`: Can take **one** and **only one** of the following values:
+        empty   : Direct Varnish to only cache a message block if it is empty
+        no_text : Direct Varnish to only cache a message block if it has no text.
