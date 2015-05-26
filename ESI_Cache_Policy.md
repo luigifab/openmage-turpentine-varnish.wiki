@@ -103,7 +103,7 @@ Given the example below:
             <flush_events>
                 <sales_quote_save_after/>
             </flush_events>
-            <only_cache_if>none | no_text</only_cache_if>
+            <only_cache_if>empty | no_text</only_cache_if>
         </params>
     </action>
 </reference>
