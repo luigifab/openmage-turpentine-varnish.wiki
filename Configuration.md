@@ -127,6 +127,8 @@ products/.*,40</pre>
   * **GET Parameters**: This is a comma-separated list of GET request parameters
   (ex: ``var`` in ``http://www.example.com/somepage?var=foobar``) that will
   prevent Varnish from caching a page.
+  * **GET Parameters**: This is a separated list of GET request parameters that will be ignored by Varnish.
+
 
 ### Static Caching
   * **Force Static Asset Caching**: Enabling this setting will make Varnish cache
