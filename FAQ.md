@@ -168,6 +168,10 @@ This is due to an existing bug that occurs when new users click 'add to cart' on
 2. Modifying Magento to disable the CRSF protection, which is not recommended as it can make a store vulnerable to cross-site scripting attacks.
 
 
+### Why are there "DUMMY CONTENT" html comments in my source code?
+
+The "DUMMY CONTENT" comment tags were added as a workaround a specific Varnish problem originally discussed [here](https://github.com/nexcess/magento-turpentine/issues/110). As such, if you decide to remove them you may experience intermittent issues with ESI. 
+
 ## <a name="wiki-upgrades" />Upgrades
 
 ### I upgraded the extension and all my settings got reset!
