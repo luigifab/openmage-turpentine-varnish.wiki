@@ -162,7 +162,7 @@ need to be added to the URL blacklist manually.
 
 ### I'm seeing an empty cart after clicking "Add to cart"!
 
-This is due to an existing bug that affects new users who click 'add to cart' on the first page they visit. If they land on another page first and then click 'add to cart' subsequently, the bug does not occur. There are currently two fixes for this available, both with significant downsides:
+This is due to an existing bug that occurs when new users click 'add to cart' on the first page they visit. If they land on another page first and then click 'add to cart' subsequently, the bug does not occur. There are currently two fixes for this available, both with significant downsides:
 
 1. A [VCL tweak](https://github.com/nexcess/magento-turpentine/issues/345#issuecomment-106096817) which disables Varnish on the first page load for all new users, which obviously degrades performance.
 2. Modifying Magento to disable the CRSF protection, which is not recommended as it can make a store vulnerable to cross-site scripting attacks.
