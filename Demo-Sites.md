@@ -1,6 +1,6 @@
 ### [Nexcess.net SIP-400](http://sip400-demo.nexcess.net/)
 
-Nexcess.net SIP-400 plan demo site. Runs the latest version of Turpentine. See [our plan page](https://www.nexcess.net/magento-hosting#sip-400) for hardware specs.
+Nexcess.net SIP-400 plan demo site. Runs the latest version of Turpentine. See [our plan page](https://www.nexcess.net/magento/dedicated-servers) for hardware specs.
 
 ### [MagentoHosting.pro](http://magentohosting.pro/)
 
