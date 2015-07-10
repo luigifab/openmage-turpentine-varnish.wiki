@@ -167,7 +167,7 @@ This is due to an existing bug that occurs when new users click 'add to cart' on
 1. A [VCL tweak](https://github.com/nexcess/magento-turpentine/issues/345#issuecomment-106096817) which disables Varnish on the first page load for all new users, which obviously degrades performance.
 2. Modifying Magento to disable the CRSF protection, which is not recommended as it can make a store vulnerable to cross-site scripting attacks. See [this pull request](https://github.com/nexcess/magento-turpentine/pull/839) for the a good implementation of this fix.
 
-### Google is indexing my ESI urls!
+### Google is indexing my ESI URLs!
 
 This typically will only happen if your production site is running with debugging options turned on (not recommended!) but if Google does somehow index these URLS, you can update your site's *robots.txt* file as described in [this issue](https://github.com/nexcess/magento-turpentine/issues/235) to prevent this from occurring.
 
