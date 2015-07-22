@@ -17,7 +17,7 @@ All these [MagentoHosting.pro](http://magentohosting.pro/) sites: Varnish, Apach
 ### [MB Internet Solutions / Q23 Media ] (German)
   * [Overkillshop](https://www.overkillshop.com/) 2x Dedicated 6C Xeon, 64G, SSD Raid-1, 
 Varnish, NGINX, PHP-FPM, APC, Percona Cluster, Redis Cluster, Loadbalancer
-[installed by Markus Bauer](https://www.mb-is.info/) https://www.q23.de https://www.mb-is.info
+[installed by Markus Bauer](https://www.mb-is.info/) http://www.q23.de https://www.mb-is.info
 
 * * *
 
