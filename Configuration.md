@@ -32,6 +32,9 @@ Once you're done configuring, head over to the
   the cache on cache flushes
   * **Enable Crawler Debug**: Enable debug info from the site crawler
 
+### Logging
+  * **Use Custom Log File**: Allows you to specify a custom log file name (no paths) that Turpentine will write log entries to instead of the default Magento log.
+
 ### Servers
   * **Varnish Version**: You can explicitly choose which version of Varnish VCL
   should be used (2.1 or 3.0) or let the plugin figure it out automatically.
