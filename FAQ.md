@@ -162,6 +162,8 @@ need to be added to the URL blacklist manually.
 
 ### I'm seeing an empty cart after clicking "Add to cart"!
 
+*Please note this issue is resolved as of 0.6.3*
+
 This is due to an existing bug that occurs when new users click 'add to cart' on the first page they visit. If they land on another page first and then click 'add to cart' subsequently, the bug does not occur. There are currently two fixes for this available, both with significant downsides:
 
 1. A [VCL tweak](https://github.com/nexcess/magento-turpentine/issues/345#issuecomment-106096817) which disables Varnish on the first page load for all new users, which obviously degrades performance.
