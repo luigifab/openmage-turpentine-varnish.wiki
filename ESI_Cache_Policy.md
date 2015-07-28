@@ -86,7 +86,7 @@ Given the example below:
     <action method="setEsiOptions">
         <params>
             <method>ajax | esi</method>
-            <access>private | public</access>
+            <access>private | public | customer_group</access>
             <scope>page | global</scope>
             <ttl>12345</ttl>
             <registry_keys>
@@ -122,6 +122,7 @@ Given the example below:
 
         private : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
         public  : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
+        customer_group : one version per customer group is stored in cache (special customer group cookie is used)
 
 ***
 
