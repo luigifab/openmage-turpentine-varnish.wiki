@@ -120,8 +120,8 @@ Given the example below:
 
 `<access />`: Can take **one** and **only one** of the following values
 
-        private : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
-        public  : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
+        private        : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
+        public         : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
         customer_group : one version per customer group is stored in cache (special customer group cookie is used)
 
 ***
