@@ -75,7 +75,7 @@ Once you're done configuring, head over to the
   (admin) requests to start responding before erroring out.
   * **Crawler IP Addresses**: A comma-separated list of IP addresses that should
   bypass Turpentine's ``frontend`` cookie requirement. Also useful for performance
-  testing tools as they also typically don't support cookies.
+  testing tools as they also typically don't support cookies. *Note* - if you are using something like Pound to terminate SSL before Varnish, setting this to the same IP could cause users to end up sharing the crawler session. See [this issue](https://github.com/nexcess/magento-turpentine/issues/596) for more discussion.
   * **Crawler User Agents**: A comma-separated list of User-Agent regexs that
   should bypass Turpentine's ``frontend`` cookie requirement. Also useful for
   performance testing tools as they also typically don't support cookies.
