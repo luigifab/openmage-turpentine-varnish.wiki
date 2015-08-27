@@ -1,6 +1,6 @@
 1. Install [Varnish](https://www.varnish-cache.org/), but make sure you install a version above 2.1 and below 4.
 
-    You can use any version of Varnish >= 2.1 (Not 4). The
+    You can use any version of Varnish >= 2.1. The
     Varnish website provides binary packages for most common distros or you can
     compile it from source. After installing, go ahead and start Varnish with the
     default VCL (configuration file) and make sure the management interface is turned on
@@ -8,14 +8,20 @@
 
 1. Configure Varnish
 
-    Recent versions of Turpentine now require a small addition to Varnish's configuration. You'll
-    need to make Varnish start up with the `-p esi_syntax=0x2` option, and adding `-p cli_buffer=16384`
+    Recent versions of Turpentine now require a small addition to Varnish's configuration. Make sure you add the \ at the end of the line if you are putting them before the last option line.
+    
+    _If you're using Varnish 3.x_ 
+    You'll need to make Varnish start up with the `-p esi_syntax=0x2` option, and adding `-p cli_buffer=16384`
     is recommended. How to add these options depends on your OS but for CentOS you would add it to 
-    `DAEMON_OPTS` in `/etc/sysconfig/varnish`. Make sure you add the \ at the end of the line if you 
-    are putting them before the last option line.
+    `DAEMON_OPTS` in `/etc/sysconfig/varnish`. 
 
     For CentOS: `nano /etc/sysconfig/varnish`, then `ctrl W` and search for uncommented version of `DAEMON_OPTS`
     Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS`
+
+    _If you're using Varnish 4.x_ 
+    You will need to start Varnish with the `-p feature=+esi_ignore_other_elements` option. Also, as of Varnish 4.0 the inline C functionality is disabled by default. To enable inline C you need to modify Varnish's startup config and add `-p vcc_allow_inline_c=on` to Varnish's startup command.
+
+
 
 3. Start Varnish
 
