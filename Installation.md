@@ -1,4 +1,4 @@
-1. Install [Varnish](https://www.varnish-cache.org/), but make sure you install a version above 2.1 and below 4.
+1. Install [Varnish](https://www.varnish-cache.org/), but make sure you install a version above 2.1.
 
     You can use any version of Varnish >= 2.1. The
     Varnish website provides binary packages for most common distros or you can
