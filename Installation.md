@@ -42,7 +42,9 @@
   **Note** If you install with modman you should also set `System >
 Configuration > Developer > Template Settings > Allow Symlinks` to "Yes".
 
-5. Clear the *Config*, *Layout*, and *Block HTML* caches and disable the
+5. Turn off the compiler option in Magento, and clear the cache.
+
+6. Clear the *Config*, *Layout*, and *Block HTML* caches and disable the
 *Full Page Cache* cache (if it is available and enabled) in
 ``System > Cache Management``, then logout and log back in.
 
