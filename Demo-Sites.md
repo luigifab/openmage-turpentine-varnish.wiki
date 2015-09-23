@@ -1,6 +1,8 @@
 ### [Nexcess.net SIP-400](http://sip400-demo.nexcess.net/)
 
 Nexcess.net SIP-400 plan demo site. Runs the latest version of Turpentine. See [our plan page](https://www.nexcess.net/magento/dedicated-servers) for hardware specs.
+### [Eclipse Design VPS Hosting] (https://www.eclipsedesign.nl)
+  * [Beste Hulpmiddelen](https://www.bestehulpmiddelen.nl/) Shared 6C Xeon, 12GB, BBU SSD Raid-10
 
 ### [MagentoHosting.pro](http://magentohosting.pro/)
 
