@@ -85,6 +85,7 @@ Given the example below:
 <reference name="my_block" type="mycompany/myblock">
     <action method="setEsiOptions">
         <params>
+            <disableEsiInjection>1 | 0</disableEsiInjection>
             <method>ajax | esi</method>
             <access>private | public | customer_group</access>
             <scope>page | global</scope>
@@ -110,6 +111,8 @@ Given the example below:
 ~~~~
 
 ***
+
+`<disableEsiInjection />`: If set to '1', this disables all ESI injection for the block. This option can be used to "turn off" default ESI policies set in *turpentine_esi.xml*. This is better than editing *turpentine_esi.xml* as updates will not be lost when the extension is updated.
 
 `<method />`: Can take **one** and **only one** of the following values
 
