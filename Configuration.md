@@ -17,6 +17,7 @@ Once you're done configuring, head over to the
   * **Apply VCL On Config Change**: Enable or disable automatic generation
   and application of the new VCL on the *Varnish Options* or *Caching Options*
   sections
+  * **Strip whitespace from VCL files**: If enabled, extra whitespace will be removed from the generated VCL files, which helps avoid *cli_buffer* issues.
   * **Use VCL Fix**: When Enable is selected, a VCL fix will be used to prevent session and formKey issues. If Disable is selected, an observer will be used. *Please note* that the observer method will disable CRSF protection.
   * **Enable Debug Info**: Enable or disable debug
   information, including extra response headers. **It is a major security risk
@@ -29,6 +30,7 @@ Once you're done configuring, head over to the
   of the flash messages blocks (*messages* and *global_messages*). You may need
   to disable this (and remove the related sections from the ESI layout) if you
   have another extension that alters the behaviour of the flash messages.
+  * **Fix Product List Toolbar**: Enable this to prevent caching the visitor's view preferences of the product list.
   * **Enable Site Crawler**: Enable to allow Turpentine to automatically warm
   the cache on cache flushes
   * **Enable Crawler Debug**: Enable debug info from the site crawler
@@ -61,14 +63,18 @@ Once you're done configuring, head over to the
 ##  Caching Options
 
 ### Backend
-  * **Backend Host**: This should be the IP address your backend (web server)
+  * **Load Balancing**: This allows for load balancing between multiple backends.
+    * **Backend Server List**: Enter the IP address, including port for each back-end server - *(only available if "No, use only one backend server" is NOT chosen)*
+    * **Backend Check URL**: Enter a URL here that Varnish can use to probe a back-end to make sure it is available. Leave blank to disable probing. *(Only available if "No, use only one backend server" is NOT chosen)*
+    * **Backend Server List for Admin**: Specify backend servers to use specifically for admin requests. *(Only available if "Yes, with separate settings for admin" is chosen)*
+    * **Backend Host**: This should be the IP address your backend (web server)
   listens on for your site. The default of "127.0.0.1" may need to be changed
-  depending on your specific configuration.
-  * **Backend Port**: This is the port for the backend, where Varnish will
+  depending on your specific configuration. *(Only available if using one backend)*
+    * **Backend Port**: This is the port for the backend, where Varnish will
   connect when it needs to get something from your site. While testing
   Varnish/this plugin you will usually want to leave this as port 80 (the
   standard HTTP port) so your site remains accessible even if something goes
-  wrong with Varnish or the plugin.
+  wrong with Varnish or the plugin. *(Only available if using one backend)*
   * **Frontend Timeout**: This is how long Varnish will wait for Magento frontend
   requests to start responding before erroring out.
   * **Admin Timeout**: This is how long Varnish will wait for Magento backend
@@ -101,6 +107,8 @@ Once you're done configuring, head over to the
   break many/most multi-store setups so it's use should be carefully considered.
   * **Normalize Host Target**: If **Normalize Host** is enabled, this is the host
   to normalize requests to.
+  * **Normalize Cookie Regex**: Regular expression that if matched will force the cookie to use the domain set below.
+  * **Normalized Cookie Target**: If the regular expression specified above is matched, the cookie domain will be set to the domain specified here.
 
 ### TTLs
 All TTLs should be specified in seconds.
@@ -126,13 +134,14 @@ products/.*,40</pre>
   * **URL Blacklist**: This is a list of URL patterns (relative to the Magento
   root, one per line) that Varnish should never cache. Note that the admin
   section and API are automatically included.
+  * **Bypass Varnish if base URL is not found within a store?**: If enabled, any request that does not start with a store URL will bypass Varnish.
 
 ### Parameter-based Caching
   * **GET Parameters**: This is a comma-separated list of GET request parameters
   (ex: ``var`` in ``http://www.example.com/somepage?var=foobar``) that will
   prevent Varnish from caching a page.
   * **Ignore GET Parameters**: This is a separated list of GET request parameters that will be ignored by Varnish.
-
+  * **Transfer unmodified URL to Backend Server**: By default the backend server gets a modified URL (without ignored GET parameters). As a result the ignored parameters can not be used by the backend server for uncachable requests, for example a redirect. By activating this option the backend server gets the the unmodified url, but the cache still uses the modified url for lookups.
 
 ### Static Caching
   * **Force Static Asset Caching**: Enabling this setting will make Varnish cache
@@ -141,3 +150,8 @@ products/.*,40</pre>
   * **Static Asset Extensions**: A comma-separated list of file extensions
   (without the ``.`` (dot)) of files that should be considered static assets.
   Note that you can use regular expressions here.
+
+
+### Maintenance Mode
+  * **Enable Maintenance Mode**: When enabled, all traffic (except from IP addresses in developer client restrictions) will receive error page HTML specified in *Custom HTML content of vcl synth (error) sub*
+  * **Custom HTML content of vcl synth (error) sub**: Paste the full HTML of the error page to be displayed when in maintenance mode.
