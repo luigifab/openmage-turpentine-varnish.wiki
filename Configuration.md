@@ -64,13 +64,13 @@ Once you're done configuring, head over to the
 
 ### Backend
   * **Load Balancing**: This allows for load balancing between multiple backends.
-    * **Backend Server List**: Enter the IP address, including port for each back-end server - *(only available if "No, use only one backend server" is NOT chosen)*
-    * **Backend Check URL**: Enter a URL here that Varnish can use to probe a back-end to make sure it is available. Leave blank to disable probing. *(Only available if "No, use only one backend server" is NOT chosen)*
-    * **Backend Server List for Admin**: Specify backend servers to use specifically for admin requests. *(Only available if "Yes, with separate settings for admin" is chosen)*
-    * **Backend Host**: This should be the IP address your backend (web server)
+  * **Backend Server List**: Enter the IP address, including port for each back-end server - *(only available if "No, use only one backend server" is NOT chosen)*
+  * **Backend Check URL**: Enter a URL here that Varnish can use to probe a back-end to make sure it is available. Leave blank to disable probing. *(Only available if "No, use only one backend server" is NOT chosen)*
+  * **Backend Server List for Admin**: Specify backend servers to use specifically for admin requests. *(Only available if "Yes, with separate settings for admin" is chosen)*
+  * **Backend Host**: This should be the IP address your backend (web server)
   listens on for your site. The default of "127.0.0.1" may need to be changed
   depending on your specific configuration. *(Only available if using one backend)*
-    * **Backend Port**: This is the port for the backend, where Varnish will
+  * **Backend Port**: This is the port for the backend, where Varnish will
   connect when it needs to get something from your site. While testing
   Varnish/this plugin you will usually want to leave this as port 80 (the
   standard HTTP port) so your site remains accessible even if something goes
