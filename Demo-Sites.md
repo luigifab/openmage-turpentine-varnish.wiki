@@ -32,5 +32,6 @@ Feel free to list your site here if you use Turpentine:
   * [Cornerstone Jewelry Designs] (http://www.cornerstonejewelrydesigns.com) VPS (Digital Ocean - SSD, 2CPU, 4gb ram) Ubuntu Varnish+Apache
   * [Custom Window Shades] (http://www.customwindowshades.com) VPS Ubuntu 2CPU SSD Varnish+Nginx
   * [Natural Gemstones] (http://www.gempundit.com/) Php+Mysql+Nginx+Varnish
+  * [Traditional Indian Clothing] (http://www.kalkifashion.com/) ASP.NET Ajax+Nginx+Varnish
   * [Example link text](http://example.com/link) Brief description of hardware
  
