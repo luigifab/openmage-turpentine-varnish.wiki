@@ -1,3 +1,8 @@
+## [Nexcess](https://www.nexcess.net/magento/hosting)
+
+* [Turpentine Master](http://turpentine-master.devsupport.nexcess.net/) - This is a basic install of Magento with sample date, kept current with both Magento CE and the current master branch of Turpentine. It is running on a [SIP-500](https://www.nexcess.net/magento/dedicated-servers) dedicated server.
+
+
 ### [MagentoHosting.pro](http://magentohosting.pro/)
 
   * [Any Lamp](https://www.any-lamp.com/) Dedicated 12C Xeon, 128G, BBU SSD Raid-1
