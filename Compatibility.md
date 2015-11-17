@@ -44,6 +44,7 @@ These are known not to work, use them at your own risk.
   - Inchoo AJAX Messages (may not be the exact name): Conflicts with
   Turpentine's AJAX message handling
   - Web and People Custom Menu: Menu does not display when varnish cache is enabled. Problem solved with [this Patch] (https://github.com/nexcess/magento-turpentine/blob/master/contrib/compat-patches/WP_CustomMenu-0.patch).
+  - Mirasvit Sphinx Search - causes problems with the header search bar by default, however [can be made to work](https://github.com/nexcess/magento-turpentine/issues/630) with some tweaking (thanks @samm-git!)
 
 ### Magento Features
 
