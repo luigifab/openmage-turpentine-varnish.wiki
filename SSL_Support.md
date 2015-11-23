@@ -1,4 +1,4 @@
-This is rough documentation on how to add SSL support to your Varnish+Turpentine
+This is **rough** documentation on how to add SSL support to your Varnish+Turpentine
 site using either Pound or Nginx. It hasn't been thoroughly tested, but I did
 not find any notable problems with it on my dev site.
 
@@ -59,3 +59,8 @@ sure the *Base URL* has ``https`` for the protocol, then save.
 
 And you're done! It should just work. Note that Varnish will cache the HTTP and
 HTTPS pages separately. This could be changed but I'm not sure it's a good idea.
+
+
+## More Inforation
+
+[This issue](https://github.com/nexcess/magento-turpentine/issues/981) has useful information from @ADDISON74 and make be useful depending on your approach and environment.
