@@ -27,6 +27,7 @@ These have been reported to work, please open a bug report if you find otherwise
 
   - GT_Speed
   - Netzarbeiter_Cache
+  - [GoMage LightCheckout](https://github.com/nexcess/magento-turpentine/issues/1030)
 
 ## Known Incompatible
 
