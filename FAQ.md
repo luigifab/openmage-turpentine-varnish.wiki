@@ -177,6 +177,12 @@ This typically will only happen if your production site is running with debuggin
 
 The "DUMMY CONTENT" comment tags were added as a workaround a specific Varnish problem originally discussed [here](https://github.com/nexcess/magento-turpentine/issues/110). As such, if you decide to remove them you may experience intermittent issues with ESI. 
 
+### I'm getting an error: "Inline-C not allowed" when Varnish is restarted
+
+This may be due to configuration issues when using a distribution that uses systemd - [see this issue](https://github.com/nexcess/magento-turpentine/issues/948#issuecomment-141805671) for details.
+
+
+
 ## <a name="wiki-upgrades" />Upgrades
 
 ### I upgraded the extension and all my settings got reset!
