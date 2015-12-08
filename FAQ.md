@@ -181,7 +181,9 @@ The "DUMMY CONTENT" comment tags were added as a workaround a specific Varnish p
 
 This may be due to configuration issues when using a distribution that uses systemd - [see this issue](https://github.com/nexcess/magento-turpentine/issues/948#issuecomment-141805671) for details.
 
+### I'm getting an error message like: "Panic message:#012Assert error in VEP_Init()"
 
+This may be resolved by adding `-p workspace_backend=64k` to the Varnish startup parameters. [See this issue](https://github.com/nexcess/magento-turpentine/issues/927#issuecomment-162303400) for more details.
 
 ## <a name="wiki-upgrades" />Upgrades
 
