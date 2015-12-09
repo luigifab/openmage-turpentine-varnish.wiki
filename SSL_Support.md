@@ -3,7 +3,7 @@ site using either Pound or Nginx. It hasn't been thoroughly tested, but I did
 not find any notable problems with it on my dev site.
 
 **Caveats:**
-  - Requires Magento CE version >= 1.6.2.0 (or the equivilent version of Magento EE)
+  - Requires Magento CE version >= 1.6.2.0 (or the equivalent version of Magento EE)
   - Using HTTPS in the *unsecure* base URL will not work, Magento will get stuck
   in a redirect loop because of an issue (see https://www.varnish-cache.org/trac/ticket/1333). At least, this fix is not available for varnish 3
 
