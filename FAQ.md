@@ -207,6 +207,6 @@ Management page.
 ### I upgraded to Turpentine 0.6+ and are the "Add to Cart" buttons look broken!
 
 The addition of CSRF protection to some buttons in Magento CE 1.8+ and EE 1.13+ 
-require a small change to Varnish's configuration to make it start with ``-p esi_syntax=0x2``. 
+require a small change to Varnish's configuration to make it start with ``-p esi_syntax=0x2`` (``-p feature=+esi_ignore_other_elements`` as of Varnish 4.0). 
 How to add this option depends on your OS but for CentOS you would add it to ``DAEMON_OPTS``
 in ``/etc/sysconfig/varnish``.
