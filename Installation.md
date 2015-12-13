@@ -19,7 +19,7 @@
     Add `-p esi_syntax=0x2` option and `-p cli_buffer=16384` to `DAEMON_OPTS`
 
     _If you're using Varnish 4.x_ 
-    You will need to start Varnish with the `-p feature=+esi_ignore_other_elements` option. Also, as of Varnish 4.0 the inline C functionality is disabled by default. To enable inline C you need to modify Varnish's startup config and add `-p vcc_allow_inline_c=on` to Varnish's startup command.
+    You will need to start Varnish with the `-p cli_buffer=16384` and `-p feature=+esi_ignore_other_elements` options. Also, as of Varnish 4.0 the inline C functionality is disabled by default. To enable inline C you need to modify Varnish's startup config and add `-p vcc_allow_inline_c=on` to Varnish's startup command.
 
 
 
