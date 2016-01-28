@@ -57,7 +57,7 @@ Once you're done configuring, head over to the
   that location (and probably shouldn't either). You should instead symlink
   ``/etc/varnish/default.vcl`` to the whatever you choose for this (or the default).
   * **Custom VCL File Location**: Set the location for the custom VCL include
-  file. The contents of this file will be included at the top of the generated
+  file. The contents of this file will be included at the *bottom* of the generated
   VCL if it exists
 
 ##  Caching Options
