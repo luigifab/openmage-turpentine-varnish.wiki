@@ -36,7 +36,7 @@ Because Turpentine adds support for a cookie called *varnish_bypass* you can man
 
 
 
-### Varnishhist (see screenshot)
+### Varnishhist
 Start varnishhist from the command line. Start browsing the site (or wait for some traffic on the site if it's a live site). You will see '#' marks for each cache hit, and '|' for each cache miss.
 
 
