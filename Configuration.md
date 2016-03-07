@@ -18,7 +18,7 @@ Once you're done configuring, head over to the
   and application of the new VCL on the *Varnish Options* or *Caching Options*
   sections
   * **Strip whitespace from VCL files**: If enabled, extra whitespace will be removed from the generated VCL files, which helps avoid *cli_buffer* issues.
-  * **Use VCL Fix**: When Enable is selected, a VCL fix will be used to prevent session and formKey issues. If Disable is selected, an observer will be used. *Please note* that the observer method will disable CRSF protection.
+  * **Use VCL Fix**: When Enable is selected, a VCL fix will be used to prevent session and formKey issues. If Disable is selected, an observer will be used. *Please note* that the observer method will disable CSRF protection.
   * **Enable Debug Info**: Enable or disable debug
   information, including extra response headers. **It is a major security risk
   to leave this option enabled on a live site.** *VCL Change*
