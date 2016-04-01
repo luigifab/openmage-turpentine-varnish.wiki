@@ -60,6 +60,8 @@ These are known not to work, use them at your own risk.
 ### Misc
   - Note regarding simple webserver authorization: Using this extension, Varnish will pass any requests that have an Authorization header directly to the webserver. Meaning that those requests will not be cached.
 
+  **Please note** - if you are using *Centos 7* please avoid Varnish 4.0.3 - use either 4.1.x or 3.0.x. [See here](https://github.com/nexcess/magento-turpentine/issues/1088#issuecomment-203065339) for more details.
+
 
 
 
