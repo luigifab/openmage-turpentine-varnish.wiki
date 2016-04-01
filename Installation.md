@@ -5,6 +5,8 @@
     compile it from source. After installing, go ahead and start Varnish with the
     default VCL (configuration file) and make sure the management interface is turned on
     (port 6082 by default).
+    
+    **Please note** - if you are using Centos 7 please avoid Varnish 4.0.3 - use either 4.1.x or 3.0.x. [See here](https://github.com/nexcess/magento-turpentine/issues/1088#issuecomment-203065339) for more details.
 
 1. Configure Varnish
 
