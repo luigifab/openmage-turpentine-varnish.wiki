@@ -49,6 +49,7 @@ These are known not to work, use them at your own risk.
   Turpentine's AJAX message handling
   - Web and People Custom Menu: Menu does not display when varnish cache is enabled. Problem solved with [this Patch] (https://github.com/nexcess/magento-turpentine/blob/master/contrib/compat-patches/WP_CustomMenu-0.patch).
   - Mirasvit Sphinx Search - causes problems with the header search bar by default, however [can be made to work](https://github.com/nexcess/magento-turpentine/issues/630#issuecomment-157301525) with some tweaking (thanks @samm-git!)
+  - Jemoon_Htmlminify - Causes problems with ESI - see [here](https://github.com/nexcess/magento-turpentine/issues/1149)
 
 ### Magento Features
 
