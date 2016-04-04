@@ -23,7 +23,7 @@ These have been reported to work, please open a bug report if you find otherwise
   not enabled" messages.
   - Nginx
 
-### Magento Extensions
+### Magento Extensions and Themes
 
   - GT_Speed
   - Netzarbeiter_Cache
@@ -31,6 +31,7 @@ These have been reported to work, please open a bug report if you find otherwise
   - [Prime Checkout](https://github.com/nexcess/magento-turpentine/issues/1035)
   - [Amazon Payments](https://github.com/nexcess/magento-turpentine/issues/1054)
   - [Magento Instant Cart](https://github.com/nexcess/magento-turpentine/issues/1053)
+  - [Ultimo Theme](https://github.com/nexcess/magento-turpentine/issues/1149)
 
 ## Known Incompatible
 
@@ -43,13 +44,14 @@ These are known not to work, use them at your own risk.
   the *defer_javascript* filter is just incompatible with Turpentine's AJAX flash
   messages. See [issue #37](https://github.com/nexcess/magento-turpentine/issues/37)
 
-### Magento Extensions
+### Magento Extensions and Themes
 
   - Inchoo AJAX Messages (may not be the exact name): Conflicts with
   Turpentine's AJAX message handling
   - Web and People Custom Menu: Menu does not display when varnish cache is enabled. Problem solved with [this Patch] (https://github.com/nexcess/magento-turpentine/blob/master/contrib/compat-patches/WP_CustomMenu-0.patch).
   - Mirasvit Sphinx Search - causes problems with the header search bar by default, however [can be made to work](https://github.com/nexcess/magento-turpentine/issues/630#issuecomment-157301525) with some tweaking (thanks @samm-git!)
   - Jemoon_Htmlminify - Causes problems with ESI - see [here](https://github.com/nexcess/magento-turpentine/issues/1149)
+
 
 ### Magento Features
 
@@ -61,7 +63,8 @@ These are known not to work, use them at your own risk.
 ### Misc
   - Note regarding simple webserver authorization: Using this extension, Varnish will pass any requests that have an Authorization header directly to the webserver. Meaning that those requests will not be cached.
 
-  **Please note** - if you are using *Centos 7* please avoid Varnish 4.0.3 - use either 4.1.x or 3.0.x. [See here](https://github.com/nexcess/magento-turpentine/issues/1088#issuecomment-203065339) for more details.
+
+**Please note** - if you are using *Centos 7* please avoid Varnish 4.0.3 - use either 4.1.x or 3.0.x. [See here](https://github.com/nexcess/magento-turpentine/issues/1088#issuecomment-203065339) for more details.
 
 
 
