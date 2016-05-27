@@ -36,7 +36,7 @@
       * Download and install the tarball package from the Downloads page on GitHub
       (note that this is not the "Download as tar.gz" button) and install through
       Magento Connect Downloader or Magento's *mage* command.
-      * Install through [Magento Connect](http://www.magentocommerce.com/magento-connect/turpentine-6332.html)
+      * Install through [Magento Connect](https://www.magentocommerce.com/magento-connect/turpentine-varnish-cache.html)
       with the extension key: ``http://connect20.magentocommerce.com/community/Nexcessnet_Turpentine``
       * Install with [modman](https://github.com/colinmollenhour/modman). You would
       just need to use: ``modman clone https://github.com/nexcess/magento-turpentine.git``
