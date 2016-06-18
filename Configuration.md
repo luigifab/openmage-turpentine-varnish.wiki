@@ -92,13 +92,18 @@ Once you're done configuring, head over to the
   * **Normalize Encoding**: Enable/disable request Accept-Encoding header
   normalization. Clients (browsers) can specify the type of content encoding
   they can accept in a large number of ways. Enabling this will simplify this
-  header, increasing the Varnish cache hit rate.
+  header, increasing the Varnish cache hit rate.  This feature applies largely
+  to the gzip/deflate headers and normalizes browsers that send a gzip accept
+  header (regardless of header ordering) into the same hash bucket (ditto for deflate).
   * **Normalize User-Agent**: Enable/disable request User-Agent header
   normalization. Browser user-agents can vary even between installs on the same
   version and OS. Enabling this adds another header to the request
   (X-Varnish-User-Agent) containing a simplified version of the User-Agent header.
   This increases the Varnish hit-rate while still allowing the cache to vary by
-  browser (including mobile browsers).
+  browser (including mobile browsers).  Only use this if you need to deliever special
+  pages for different browers.  The "right way" is to leave this option off and let
+  your CSS/JS deal with the browser differences on the client end.  While enabling this
+  can increase performance leaving it OFF is more performant if your design allows.
   * **Normalize Host**: Enabling this setting makes Varnish rewrite the Host
   header of a request to a specific domain. This can be helpful to prevent
   duplicate entries in the cache (for http://example.com/somepage and
