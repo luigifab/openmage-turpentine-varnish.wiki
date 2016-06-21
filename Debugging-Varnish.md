@@ -39,6 +39,9 @@ Because Turpentine adds support for a cookie called *varnish_bypass* you can man
 ### Varnishhist
 Start varnishhist from the command line. Start browsing the site (or wait for some traffic on the site if it's a live site). You will see '|' marks for each cache hit, and '#' for each cache miss.
 
+### Varnishlog
+Varnishlog can be both incredibly helpful and tricky to use. Start `varnishlog` from the command line and it'll just dump the log into standard output. Better is to direct it to a file and collect for awhile. Then you can use the tools of your choice to look through the file. Varnishlog is especially helpful for seeing when bans occur, and double-checking what items are being used to create the hash that Varnish stores objects by. For example, if Varnish is storing pages using different hash keys than your browser or warming script is requesting - there will be a lot of cache misses.
+
 
 ## General Varnish/Turpentine Development Tips
 
