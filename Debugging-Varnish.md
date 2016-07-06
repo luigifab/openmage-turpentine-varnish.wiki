@@ -18,6 +18,7 @@ After installing, testing is critical. Look especially closely at any blocks tha
 * If you add items to the shopping cart, they're not visible to other users.
 * Breadcrumbs work properly
 * Logged-in versus logged-out changes to menus
+* Pages being cached correctly - especially for requests with GET parameters (for example) 
 
 ## How do I know if Varnish is working?
 
@@ -34,22 +35,25 @@ Go to a page. If it's not the very first request to the site, you should be able
 ### Bypass Varnish cookie
 Because Turpentine adds support for a cookie called *varnish_bypass* you can manually set this cookie in your browsing session, and then reload the page to look for the warning message that Turpentine will display at the top of the window. The cookie's name should be `varnish_bypass` and the value should be set to `1`.
 
-
-
 ### Varnishhist
 Start varnishhist from the command line. Start browsing the site (or wait for some traffic on the site if it's a live site). You will see '|' marks for each cache hit, and '#' for each cache miss.
 
 ### Varnishlog
 Varnishlog can be both incredibly helpful and tricky to use. Start `varnishlog` from the command line and it'll just dump the log into standard output. Better is to direct it to a file and collect for awhile. Then you can use the tools of your choice to look through the file. Varnishlog is especially helpful for seeing when bans occur, and double-checking what items are being used to create the hash that Varnish stores objects by. For example, if Varnish is storing pages using different hash keys than your browser or warming script is requesting - there will be a lot of cache misses.
 
+### Server logs
+Watching server logs while testing can be useful to determine which requests are still being passed to the backend. For example, if a block is supposed to be cached privately, you should only see a request in the server logs the first time the user requests a page with that block. After that, the block should be cached privately for that user. You can identify the particular user by IP or by frontend cookie (which is past of the ESI URL request).
 
 ## General Varnish/Turpentine Development Tips
 
 ### Clearing all the caches
 Because Varnish is adding another layer of caching to your Magento site, effectively clearing the cache is important whenever debugging - especially if you are testing a recent change. Usually, is sufficient to simply refresh all the cache types from the *Cache Management* screen in the Magento back-end. After that, open a fresh browser instance with no cookies for your site and begin testing.
 
+### Turn off all the other caches in Magento 
+When testing on a development site, first turn of all the other cache types under *Cache Management* in Magento. Then once you're satisfied with how the site is working, start turning them on one by one and testing for problems. It's not uncommon to have unexpected complications when other cache types are turned on.
+
 ### Remember the first hit is passed through (by default)
-Remember that the first page accessed by a new session is passed through by Varnish in order to get a valid session. This is the default behavior and can be changed in the back-end. 
+Remember that the first page accessed by a new session is passed through by Varnish in order to get a valid session. This is the default behavior and can be changed in the back-end by change the 'Use VCL Fix' setting. 
 
 ### Check the logs
 If debugging is turned on in the back-end, Turpentine will put quite a bit of useful information into the log. If you run into a problem be sure to check the logs - both the Magento log, the Turpentine log (if configured to log entries to a different log file) and the server log(s).
