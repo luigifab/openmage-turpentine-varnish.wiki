@@ -79,3 +79,14 @@ Usually the problem is that the Ajax request has been cached by Varnish. The bes
 The script below will run siege, using a list of store URLs (`urls-bench1.txt` generated from a sitemap) and simulating a load of 50 concurrent users. For more information about how to use siege, check out the official website.
 
     for i in $(seq 1 5); do echo ${i}'.)'; siege –concurrent=50 –reps=100 -i -b -f urls-bench1.txt 2>&1 |grep -v HTTP/1.1|grep -v error |grep -vi siege |grep -v battle |grep -vi done |grep -v FILE |grep -v annoying|grep -v chunk |grep -v show-logfile; sleep 120; done
+
+
+### Debugging VCL
+It is possible to add log statements to VCL (see [this](http://stackoverflow.com/questions/12576248/how-to-debug-vcl-in-varnish)). For example, to add 'foo' to the `varnishlog` use this line in your VCL file:
+```
+std.log("foo");
+```
+Be sure the updated VCL gets applied to your running instance of Varnish then when using `varnishlog` you should see:
+```
+-   VCL_Log        foo
+```
