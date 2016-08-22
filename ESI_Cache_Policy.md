@@ -9,6 +9,10 @@ the *Mage_Core_Block_Template* class may have caching policies. You can create
 cache policies for different blocks on the same page, and for the same block
 on different pages (via handles).
 
+### What is the default ESI Cache Policy?
+
+If there's no ESI policy set for a block, it will be cached as a part of the main page cache. The ESI include code is only generated for blocks that have an ESI policy specified.
+
 A cache policy will generally look something like this:
 
 ~~~~xml
