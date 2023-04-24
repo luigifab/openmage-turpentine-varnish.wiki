@@ -91,22 +91,22 @@ Given the example below:
         <params>
             <disableEsiInjection>1 | 0</disableEsiInjection>
             <method>ajax | esi</method>
-            <access>private | public | customer_group</access>
+            <access>private | public | public_events | customer_group</access>
             <scope>page | global</scope>
             <ttl>12345</ttl>
             <registry_keys>
-                <current_product/>
-                <current_category/>
-                <my_custom_registry_key1/>
-                <my_custom_registry_keyN/>
+                <current_product />
+                <current_category />
+                <my_custom_registry_key1 />
+                <my_custom_registry_keyN />
             </registry_keys>
             <dummy_blocks>
-                <root/>
-                <head/>
-                <another_block_name/>
+                <root />
+                <head />
+                <another_block_name />
             </dummy_blocks>
             <flush_events>
-                <sales_quote_save_after/>
+                <sales_quote_save_after />
             </flush_events>
             <only_cache_if>empty | no_text</only_cache_if>
         </params>
@@ -129,6 +129,7 @@ Given the example below:
 
         private        : one version per client is stored in cache (the session cookie identifies which client gets which cached version of the block)
         public         : one version of a block is stored for the entire website (only one cached version of the block exist and it is served to every client)
+        public_events  : same as public
         customer_group : one version per customer group is stored in cache (special customer group cookie is used)
 
 ***
@@ -161,7 +162,7 @@ inherits from ``Mage_Core_Model_Abstract`` instead of serializing the entire
 model (which would make the ESI URL too long), only the model name and ID are
 saved, then the object is loaded during the ESI request. Each key also has two
 additional, optional parameters to help
-encode it in the ESI data: `<model/>` and `<idMethod/>`. The *model* should
+encode it in the ESI data: `<model />` and `<idMethod />`. The *model* should
 be the name of the model to use in case Turpentine can't automatically figure
 it out, in the same format that ``Mage::getModel()`` uses. The *idMethod* should
 probably almost never be needed, but is used to tell Turpentine what object method
@@ -170,7 +171,7 @@ of these will need to be specified.
 
 ~~~~xml
     <registry_keys>
-        <key1/>
+        <key1 />
         <key2>
             <model>core/something</model>
         </key2>
@@ -194,8 +195,8 @@ block render without errors.
 
 ~~~~xml
     <dummy_blocks>
-        <head/>
-        <root/>
+        <head />
+        <root />
     </dummy_blocks>
 ~~~~
 
@@ -207,8 +208,15 @@ in the cache. Note that this currently only works for *private* access blocks,
 
 ~~~~xml
     <flush_events>
-        <event_name_one/>
-        <event_name_two/>
+        <event_name_one />
+        <event_name_two />
+    </flush_events>
+~~~~
+
+Note: you can flush public blocks with *public_events* access:
+~~~~xml
+    <flush_events>
+        <event_name_allsessions />
     </flush_events>
 ~~~~
 
